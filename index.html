@@ -139,7 +139,6 @@ body[data-art="anime"] .gameTitle .t2{color:#4b2fa0;text-shadow:0 0 26px rgba(16
 @keyframes stampIn{from{transform:rotate(-30deg) scale(2.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
 .tagline{margin-top:14px;font-size:clamp(.92rem,2.6vw,1.08rem);color:var(--ink2);font-weight:500}
 .tagline b{color:var(--red);font-weight:800}
-/* แถบสถานะ ย้ายมาไว้ใต้ชื่อเกมให้เห็นชัด */
 .statusBar{width:100%;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
   padding:11px 14px;background:linear-gradient(150deg,#fffdf6,var(--paper2))}
 .statusBar .verChip{font-weight:800;font-size:.92rem;background:linear-gradient(140deg,#2f2a24,#171512);color:#ffe9b8;border-color:var(--ink)}
@@ -242,7 +241,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 .gachaCard .newTag{color:var(--red);font-weight:800;font-size:1.1rem;animation:badgePop .5s ease infinite alternate}
 .gachaCard .dupeTag{color:var(--amber2);font-size:.82rem;font-weight:700}
 @keyframes cardFlip{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-/* summon cinematic */
 .summonWrap{position:relative;width:100%;border:3px solid var(--ink);border-radius:12px 4px 12px 5px;overflow:hidden;background:#0d0b14;box-shadow:5px 6px 0 var(--ink)}
 #summonCv{display:block;width:100%;height:auto;aspect-ratio:560/320;filter:var(--cvFilter)}
 .summonHud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:9px 10px;
@@ -256,11 +254,32 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 .bottlePips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .bpip{width:24px;height:32px;border:2.5px solid var(--ink);border-radius:4px 2px 5px 2px;background:#fff;box-shadow:2px 2px 0 var(--ink);display:flex;align-items:flex-end;justify-content:center;font-size:.6rem;font-weight:800;color:var(--gray)}
 .bpip.on{background:linear-gradient(180deg,#6a5a9f,#171512);color:#ffe9b8}
+.bpip.boost{border-color:var(--red2)}
+.bpip.on.boost{background:linear-gradient(180deg,#e8a020,#8f1d12);color:#fff6ec}
 .statGrid{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;width:min(460px,100%)}
 .statBox{border:2.5px solid var(--ink);border-radius:10px 4px 10px 4px;background:var(--paper);padding:8px 10px;box-shadow:3px 3px 0 var(--ink);text-align:center}
 .statBox .sLabel{font-size:.72rem;color:var(--ink2);font-weight:600}
 .statBox .sVal{font-size:1.1rem;font-weight:800}
 .statBox .sNext{font-size:.74rem;color:var(--green);font-weight:700}
+.statBox.hot{background:linear-gradient(150deg,#ffe9c4,#ffd0a8)}
+.incTable{width:min(460px,100%);border:2.5px solid var(--ink);border-radius:10px 4px 10px 4px;overflow:hidden;box-shadow:3px 3px 0 var(--ink);background:#fff}
+.incHead,.incRow{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;padding:5px 10px;font-size:.82rem;align-items:center}
+.incHead{background:var(--ink);color:#ffe9b8;font-weight:800;font-size:.74rem}
+.incRow{border-top:2px solid var(--paper3);font-weight:600}
+.incRow.boost{background:linear-gradient(90deg,rgba(232,160,32,.18),rgba(255,143,182,.10))}
+.incRow.cur{outline:3px solid var(--red);outline-offset:-3px;font-weight:800}
+.incLv{font-weight:800}
+.incVal{color:var(--blue);font-weight:800}
+.incRow.boost .incVal{color:var(--red2)}
+.incCap{color:var(--ink2)}
+.affordRow{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;width:min(460px,100%)}
+.affordBox{border:2.5px solid var(--ink);border-radius:10px 4px 10px 4px;background:linear-gradient(150deg,#fffdf6,var(--paper2));padding:8px 10px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.affordBox.blocked{filter:grayscale(.6);opacity:.8}
+.affordBox .aName{font-size:.76rem;font-weight:800;line-height:1.2}
+.affordBox .aVal{font-size:1rem;font-weight:800;color:var(--green)}
+.affordBox.blocked .aVal{color:var(--red2);font-size:.8rem}
+.affordBox .aSub{font-size:.7rem;color:var(--gray);font-weight:600}
+.boostNote{font-size:.82rem;font-weight:700;color:var(--red2);background:linear-gradient(150deg,#ffe9c4,#ffd6c2);border:2.5px solid var(--red2);border-radius:10px 4px 10px 4px;padding:7px 14px;text-align:center;box-shadow:3px 3px 0 var(--red2);width:min(460px,100%)}
 .lockNote{font-size:.86rem;font-weight:700;color:var(--red2);background:#ffe9e4;border:2.5px dashed var(--red);border-radius:10px;padding:6px 14px;text-align:center}
 .fashionHead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:linear-gradient(150deg,#efe7ff,#ffe6f0);padding:20px}
 .soonStamp{font-weight:800;font-style:italic;color:#fff;background:linear-gradient(150deg,#9a7ce8,#5b3fb0);border:3px solid var(--ink);
@@ -299,10 +318,12 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;filter:var(--cvFilter)}
 #bottomBar{flex:none;display:flex;gap:10px;align-items:stretch;padding:8px 10px;background:var(--paper2);border-top:3px solid var(--ink);z-index:5}
 .inkCluster{display:flex;gap:8px;align-items:center;flex:none}
-.wallet{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:88px;padding:4px 8px;background:#fffdf6;border:3px solid var(--ink);border-radius:12px 4px 12px 5px;box-shadow:3px 3px 0 var(--ink)}
+.wallet{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:90px;padding:4px 8px;background:#fffdf6;border:3px solid var(--ink);border-radius:12px 4px 12px 5px;box-shadow:3px 3px 0 var(--ink)}
 .wallet .wTop{display:flex;align-items:center;gap:4px;font-size:1.15rem;line-height:1.1;font-weight:800}
 .wallet svg{width:18px;height:18px;color:var(--blue)}
-.wallet .wCap{font-size:.7rem;color:var(--gray);font-weight:500}
+.wallet .wRate{font-size:.66rem;color:var(--blue);font-weight:800;line-height:1.2}
+.wallet .wRate.hot{color:var(--red2)}
+.wallet .wCap{font-size:.68rem;color:var(--gray);font-weight:500}
 .upBtn{flex-direction:column;gap:2px;padding:6px 10px;font-size:.74rem;min-width:88px}
 .upBtn .lvPips{display:flex;gap:2px}
 .upBtn .pip{width:7px;height:12px;border:2px solid var(--ink);border-radius:2px;background:#fff}
@@ -439,7 +460,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
   .unitBtn canvas{width:44px;height:44px}
   .unitBtn .uCost{font-size:.7rem}
   .cannonBtn{width:68px;height:68px}
-  .wallet{min-width:76px}
+  .wallet{min-width:80px}
   .wallet .wTop{font-size:1rem}
   .upBtn{min-width:76px;font-size:.64rem}
   .menuGrid{gap:9px}
@@ -465,6 +486,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
   .gachaCard{width:132px;padding:10px}
   .gachaCard canvas{width:72px;height:72px}
   #summonLabel{font-size:.8rem}
+  .incHead,.incRow{grid-template-columns:58px 1fr 1fr;font-size:.78rem;padding:5px 8px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
@@ -497,6 +519,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
     <g id="i-bottle"><path d="M9 2 L15 2 L15 6 Q19 9 19 14 L19 19 Q19 21 17 21 L7 21 Q5 21 5 19 L5 14 Q5 9 9 6 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15 Q9 13 12 15 Q15 17 18 15 L18 19 Q18 20 17 20 L7 20 Q6 20 6 19 Z" fill="currentColor"/></g>
     <g id="i-shirt"><path d="M8 3 L4 6 L6 10 L8 9 L8 21 L16 21 L16 9 L18 10 L20 6 L16 3 Q14 6 12 6 Q10 6 8 3 Z" fill="none" stroke="currentColor" stroke-width="2"/></g>
     <g id="i-gate"><path d="M3 6 L21 6 M4 3 L20 3 M6 6 L6 21 M18 6 L18 21 M12 6 L12 21" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/></g>
+    <g id="i-bolt"><path d="M13 2 L4 14 L11 14 L9 22 L20 9 L13 9 Z" fill="currentColor" stroke="#171512" stroke-width="1.4"/></g>
   </defs>
 </svg>
 
@@ -648,6 +671,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
         <div class="inkCluster">
           <div class="wallet">
             <span class="wTop"><svg viewBox="0 0 24 24"><use href="#i-drop"/></svg><b id="walletTxt">0</b></span>
+            <span class="wRate" id="walletRate">+14.5/วิ</span>
             <span class="wCap" id="walletCap">/ 0</span>
           </div>
           <button id="inkUpBtn" class="btn upBtn" title="อัปเกรดขวดหมึกในฉาก (U)">
@@ -724,7 +748,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 const REDEEM_CODES = [
   { code:'VRDISCONNECT', type:'souls', amount:400, label:'400 แต้มวิญญาณ — ของขวัญจากผู้สร้าง' },
   { code:'STICKMAN99',   type:'souls', amount:50,  label:'50 แต้มวิญญาณ — โค้ดเริ่มต้นขี้ก้าง' },
-  { code:'STICKMAN98',   type:'souls', amount:50,  label:'50 แต้มวิญญาณ — โค้ดเริ่มต้นขี้ก้าง' },
   { code:'INKGOD',       type:'unit',  unitId:4, fallbackSouls:800, label:'ปลดล็อก “ขี้ก้างปราบผี” ทันที (มีแล้วรับ 800 แต้มวิญญาณ)' }
 ];
 
@@ -741,11 +764,21 @@ const CFG = {
   UNIT_CAP:24,
   LV_MULT:0.15,
   UNIT_MAX_LV:20,
-  ECON:{ startInk:200, wallet:(lv)=>700+450*lv, income:(lv)=>9+5.5*lv, upCost:(lv)=>90+(lv-1)*130, maxBottle:8 },
+  ECON:{
+    startInk:200,
+    wallet:(lv)=>700+450*lv,
+    /* อัตราผลิตหมึก/วินาที รายเลเวล — Lv1-3 ค่าเดิม, Lv4+ เร่งขึ้นเพื่อปล่อยตัวแพงได้ถี่
+       เดิม: 14.5 / 20 / 25.5 / 31 / 36.5 / 42 / 47.5 / 53
+       ใหม่: 14.5 / 20 / 25.5 / 36 / 46   / 58 / 72   / 88   (Lv8 +66%) */
+    incomeTable:[0,14.5,20,25.5,36,46,58,72,88],
+    boostFrom:4,
+    income:(lv)=>CFG.ECON.incomeTable[clamp(Math.round(lv)||1,1,8)],
+    upCost:(lv)=>90+(lv-1)*130,
+    maxBottle:8
+  },
   CANNON:{ rate:3.0, killCharge:1.6, dmg:320, kb:380, stun:0.6, aiDmg:240 },
   POISE:{ normal:3, boss:8, kb:170, stun:0.22 },
   SOULS:{ win:(n)=>60+30*n, firstClearX2:true, bossKill:25, duelWin:180, losePity:0.15 },
-  /* summon: 'grave' = ลุกจากหลุมศพ, 'gate' = เดินออกจากประตูยมโลก (ยูนิตพลังสูง) */
   GACHA:{ cost:150, cost5:700, dupeRefund:80, pity:20, weights:{4:30,5:28,6:24,7:18},
           summon:{4:'grave',5:'grave',6:'gate',7:'gate'} },
   UPGRADE_SOUL:(lv)=>Math.ceil(20*Math.pow(lv,1.3)),
@@ -827,7 +860,10 @@ const CFG = {
     {n:9, name:'สะพานยมทูต', sub:'เคียวพู่กันยักษ์รอเกี่ยววิญญาณ', hp:11000, bossFrac:0.6, boss:['reaper'], waves:[{id:'skull',every:6,start:4},{id:'ninja',every:6,start:8},{id:'witch',every:9,start:14},{id:'pret',every:6.5,start:10}]},
     {n:10,name:'บัลลังก์จักรพรรดิผี', sub:'ศึกสุดท้าย — The Ink Overlord', hp:14000, bossFrac:0.6, boss:['overlord'], waves:[{id:'ghost',every:3,start:2},{id:'skull',every:5.5,start:6},{id:'ninja',every:6,start:10},{id:'witch',every:8,start:16},{id:'pret',every:6,start:12}]}
   ],
-  DUEL:{ baseHP:4800, aiStart:250, aiIncome:(t)=>14+Math.min(12,t*0.05), aiCap:4300 },
+  /* AI ดวลคิดรายได้จากเลเวลขวด giốngผู้เล่น (×0.9) เพื่อความแฟร์ приเลเวลสูง */
+  DUEL:{ baseHP:4800, aiStart:250,
+         aiIncome:(t,lv)=>CFG.ECON.income(clamp(Math.round(lv||1),1,8))*0.9+Math.min(10,t*0.04),
+         aiCap:4300 },
   TITLES:[
     {id:'rookie', name:'ขี้ก้างฝึกหัด', cond:'ฉายาเริ่มต้นของทุกคน', check:()=>true},
     {id:'hunter', name:'นักล่าวิญญาณ', cond:'ผ่านด่าน 3', check:s=>!!s.cleared[3]},
@@ -986,6 +1022,7 @@ const AU={ctx:null,master:null,sfx:null,mus:null,noiseBuf:null,muted:false,last:
       case 'death':this.tone({f0:620,f1:140,dur:0.45,g:0.16});this.tone({f0:626,f1:142,dur:0.45,g:0.1});this.noise({ft:'lowpass',f0:1200,f1:300,dur:0.3,g:0.09});break;
       case 'cannon':this.noise({ft:'lowpass',f0:1400,f1:120,dur:0.6,g:0.55});this.tone({f0:160,f1:28,dur:0.55,g:0.65});this.noise({f0:3000,dur:0.12,g:0.18,at:0.02});break;
       case 'upgrade':this.tone({type:'triangle',f0:660,dur:0.09,g:0.18});this.tone({type:'triangle',f0:880,dur:0.12,g:0.18,at:0.09});break;
+      case 'boost':[784,1047,1319].forEach((f,i)=>this.tone({type:'triangle',f0:f,dur:0.22,g:0.18,at:i*0.05}));this.noise({ft:'highpass',f0:4200,dur:0.3,g:0.07,at:0.1});break;
       case 'coin':this.tone({f0:1250,f1:1600,dur:0.08,g:0.13});break;
       case 'error':this.tone({type:'square',f0:140,dur:0.12,g:0.12});break;
       case 'win':[523,659,784,1047].forEach((f,i)=>this.tone({type:'triangle',f0:f,dur:0.3,g:0.22,at:i*0.12}));this.noise({ft:'highpass',f0:5000,dur:0.5,g:0.06,at:0.3});break;
@@ -1278,16 +1315,20 @@ function bottleArt(level,size){
   const o={stroke:'#171512',strokeWidth:3.6,roughness:1.7,bowing:1.6,seed:131};
   const body=[[78,64],[122,64],[116,90],[146,112],[152,182],[130,206],[70,206],[48,182],[54,112],[84,90]];
   const t=clamp(level/CFG.ECON.maxBottle,0,1),top=206-(206-96)*t;
+  const hot=level>=CFG.ECON.boostFrom;
   ctx.save();ctx.beginPath();body.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.clip();
-  const g=ctx.createLinearGradient(0,top,0,206);g.addColorStop(0,'#6a5a9f');g.addColorStop(1,'#171512');
+  const g=ctx.createLinearGradient(0,top,0,206);
+  if(hot){g.addColorStop(0,'#e8a020');g.addColorStop(.5,'#8f1d12');g.addColorStop(1,'#171512');}
+  else{g.addColorStop(0,'#6a5a9f');g.addColorStop(1,'#171512');}
   ctx.fillStyle=g;ctx.fillRect(40,top,120,210-top);
-  ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(40,top,120,4);
+  ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(40,top,120,4);
   ctx.restore();
   rc.polygon(body,o);
-  rc.rectangle(80,34,40,30,{...o,fill:'#2f6fd0',fillStyle:'hachure',hachureGap:3});
+  rc.rectangle(80,34,40,30,{...o,fill:hot?'#c22a18':'#2f6fd0',fillStyle:'hachure',hachureGap:3});
   rc.rectangle(86,20,28,16,{...o,fill:'#171512',fillStyle:'solid'});
-  rc.curve([[62,150],[80,142],[104,152],[132,144]],{...o,stroke:'#c3aef2',strokeWidth:2.4});
+  rc.curve([[62,150],[80,142],[104,152],[132,144]],{...o,stroke:hot?'#ffd98a':'#c3aef2',strokeWidth:2.4});
   ctx.font='800 26px '+CFONT;ctx.fillStyle='#ffe9b8';ctx.textAlign='center';ctx.fillText('Lv.'+level,100,188);
+  if(hot){ctx.font='800 20px '+CFONT;ctx.fillStyle='#ffd98a';ctx.fillText('⚡',100,120);}
   return c;
 }
 const SCN={};
@@ -1455,7 +1496,7 @@ function bakeAllChars(){
   return tasks;
 }
 
-/* ============================ SUMMON ART (หลุมศพ / ประตูยมโลก) ============================ */
+/* ============================ SUMMON ART ============================ */
 const SUM={baked:false};
 function bakeSummonArt(){
   if(SUM.baked)return;SUM.baked=true;
@@ -1599,8 +1640,15 @@ function upgradeBottle(){
   if(S.bottleLv>=CFG.ECON.maxBottle){toast('ขวดหมึกถาวร MAX แล้ว!','warn');AU.play('error');return;}
   const c=bottleCost(S.bottleLv);
   if(S.souls<c){toast('แต้มวิญญาณไม่พอ (ต้องการ '+fmt(c)+')','warn');AU.play('error');return;}
-  S.souls-=c;S.bottleLv++;persist();AU.play('upgrade');
-  toast('ขวดหมึกถาวร → Lv.'+S.bottleLv+'! ทุกด่านเริ่มที่เลเวลนี้เลย','success');
+  S.souls-=c;S.bottleLv++;persist();
+  const rate=CFG.ECON.income(S.bottleLv).toFixed(1);
+  if(S.bottleLv>=CFG.ECON.boostFrom){
+    AU.play('boost');
+    toast('⚡ ขวด Lv.'+S.bottleLv+' ผลิต '+rate+' หมึก/วิ — โหมดเร่งผลิต!','success');
+  }else{
+    AU.play('upgrade');
+    toast('ขวดหมึกถาวร → Lv.'+S.bottleLv+' ('+rate+' หมึก/วิ)','success');
+  }
   renderCamp();
 }
 function gachaRoll(n){
@@ -1841,18 +1889,44 @@ function renderCamp(){
     const wrap=document.createElement('div');wrap.className='bottleWrap comicPanel rframe';
     wrap.appendChild(bottleArt(lv,170));
     let pips='<div class="bottlePips">';
-    for(let i=1;i<=max;i++)pips+='<div class="bpip'+(i<=lv?' on':'')+'">'+i+'</div>';
+    for(let i=1;i<=max;i++)pips+='<div class="bpip'+(i<=lv?' on':'')+(i>=CFG.ECON.boostFrom?' boost':'')+'">'+i+'</div>';
     pips+='</div>';
     const nextLv=Math.min(max,lv+1);
+    const inc=CFG.ECON.income(lv),cap=CFG.ECON.wallet(lv);
+    const nInc=CFG.ECON.income(nextLv);
+    const hot=lv>=CFG.ECON.boostFrom;
     wrap.insertAdjacentHTML('beforeend',
-      '<h3 style="font-weight:800;font-size:1.35rem">ขวดหมึกถาวร Lv.'+lv+'</h3>'+
-      '<p style="text-align:center;font-size:.88rem;color:var(--ink2);font-weight:500;max-width:460px">อัปด้วย<b>แต้มวิญญาณ</b>แล้ว<b>ทุกด่านจะเริ่มที่เลเวลนี้ทันที</b> — ในฉากยังอัปต่อด้วยหยดหมึกได้ถึง Lv.'+max+'</p>'+
+      '<h3 style="font-weight:800;font-size:1.35rem">ขวดหมึกถาวร Lv.'+lv+(hot?' ⚡':'')+'</h3>'+
+      '<p style="text-align:center;font-size:.88rem;color:var(--ink2);font-weight:500;max-width:470px">อัปด้วย<b>แต้มวิญญาณ</b>แล้ว<b>ทุกด่านจะเริ่มที่เลเวลนี้ทันที</b> — ในฉากยังอัปต่อด้วยหยดหมึกได้ถึง Lv.'+max+'</p>'+
       pips+
       '<div class="statGrid">'+
-        '<div class="statBox"><div class="sLabel">หมึกต่อวินาที</div><div class="sVal">'+CFG.ECON.income(lv).toFixed(1)+'</div>'+(lv<max?'<div class="sNext">→ '+CFG.ECON.income(nextLv).toFixed(1)+'</div>':'')+'</div>'+
-        '<div class="statBox"><div class="sLabel">เพดานเก็บหมึก</div><div class="sVal">'+fmt(CFG.ECON.wallet(lv))+'</div>'+(lv<max?'<div class="sNext">→ '+fmt(CFG.ECON.wallet(nextLv))+'</div>':'')+'</div>'+
-      '</div>'+
-      (unlockedB?'':'<div class="lockNote">🔒 ปลดล็อกหลังผ่านด่าน '+CFG.BOTTLE.unlockStage+' (ตอนนี้ผ่านแล้ว '+Object.keys(S.cleared).length+' ด่าน)</div>'));
+        '<div class="statBox'+(hot?' hot':'')+'"><div class="sLabel">หมึกต่อวินาที</div><div class="sVal">'+inc.toFixed(1)+'</div>'+(lv<max?'<div class="sNext">→ '+nInc.toFixed(1)+' (+'+(nInc-inc).toFixed(1)+')</div>':'<div class="sNext">สูงสุดแล้ว</div>')+'</div>'+
+        '<div class="statBox"><div class="sLabel">เพดานเก็บหมึก</div><div class="sVal">'+fmt(cap)+'</div>'+(lv<max?'<div class="sNext">→ '+fmt(CFG.ECON.wallet(nextLv))+'</div>':'<div class="sNext">สูงสุดแล้ว</div>')+'</div>'+
+      '</div>');
+    /* เวลาเก็บหมึกปล่อยตัวแพง — เห็นผลของอัตราผลิตใหม่ทันที */
+    const heavy=[unitById(6),unitById(7)];
+    let afford='<div class="affordRow">';
+    heavy.forEach(u=>{
+      const blocked=u.cost>cap;
+      afford+='<div class="affordBox'+(blocked?' blocked':'')+'"><div class="aName">'+esc(u.name.replace('ขี้ก้าง','').replace('เทพเจ้าหมึกอมตะ','เทพหมึกอมตะ'))+'</div>'+
+        '<div class="aVal">'+(blocked?'เพดานไม่ถึง!':'~'+(u.cost/inc).toFixed(1)+' วิ/ตัว')+'</div>'+
+        '<div class="aSub">ราคา '+fmt(u.cost)+' หมึก • คูลดาวน์ '+u.cd+' วิ</div></div>';
+    });
+    afford+='</div>';
+    wrap.insertAdjacentHTML('beforeend',afford);
+    /* ตารางอัตราผลิตทุกเลเวล */
+    let tbl='<div class="incTable"><div class="incHead"><span>เลเวล</span><span>หมึก/วินาที</span><span>เพดานหมึก</span></div>';
+    for(let i=1;i<=max;i++){
+      const boosted=i>=CFG.ECON.boostFrom;
+      tbl+='<div class="incRow'+(i===lv?' cur':'')+(boosted?' boost':'')+'">'+
+        '<span class="incLv">'+i+(boosted?' ⚡':'')+'</span>'+
+        '<span class="incVal">'+CFG.ECON.income(i).toFixed(1)+'</span>'+
+        '<span class="incCap">'+fmt(CFG.ECON.wallet(i))+'</span></div>';
+    }
+    tbl+='</div>';
+    wrap.insertAdjacentHTML('beforeend',tbl);
+    wrap.insertAdjacentHTML('beforeend','<div class="boostNote">⚡ ตั้งแต่ Lv.4 ขึ้นไปเป็น<b>โหมดเร่งผลิต</b> — Lv.8 ผลิต 88 หมึก/วิ (เดิม 53) เร็วขึ้น 66% พอปล่อยเทพหมึกทุกคูลดาวน์ 24 วิได้ต่อเนื่อง</div>');
+    if(!unlockedB)wrap.insertAdjacentHTML('beforeend','<div class="lockNote">🔒 ปลดล็อกหลังผ่านด่าน '+CFG.BOTTLE.unlockStage+' (ตอนนี้ผ่านแล้ว '+Object.keys(S.cleared).length+' ด่าน)</div>');
     const btn=document.createElement('button');btn.className='btn btn-blue btn-big';
     if(lv>=max){btn.textContent='MAX Lv.'+max+' แล้ว!';btn.disabled=true;}
     else{
@@ -1914,7 +1988,6 @@ function renderCamp(){
   }
   requestAnimationFrame(()=>refreshFrames(body));
 }
-/* ---------- cinematic summon ---------- */
 function runSummon(canvas,unit,mode,onDone){
   bakeSummonArt();
   const ctx=canvas.getContext('2d');
@@ -1928,7 +2001,6 @@ function runSummon(canvas,unit,mode,onDone){
   const parts=[],souls=[];
   for(let i=0;i<10;i++)souls.push({x:rand(0,W),y:rand(40,ground),ph:rand(0,6),sp:rand(.3,.8),sc:rand(.4,.8)});
   let t=0,raf=0,last=performance.now(),finished=false,fired={};
-  const rnd=mulberry(mode==='gate'?909:707);
   function once(key,at,fn){if(!fired[key]&&t>=at){fired[key]=true;fn();}}
   function burst(x,y,n,col,pow){
     for(let i=0;i<n;i++)parts.push({x,y,vx:rand(-pow,pow),vy:rand(-pow*1.3,-pow*.2),r:rand(0,6),vr:rand(-7,7),
@@ -1957,7 +2029,7 @@ function runSummon(canvas,unit,mode,onDone){
     ctx.restore();
   }
   function unitDraw(cx0,cy0,scale,frame,alpha,tint){
-    if(!spr)return;
+    if(!spr)return 0;
     const k=scale*(H/210);
     const w=spr.lw*k,h=spr.lh*k;
     ctx.save();ctx.globalAlpha=alpha===undefined?1:alpha;
@@ -2049,7 +2121,7 @@ function runSummon(canvas,unit,mode,onDone){
     ctx.drawImage(SUM.door.c,-dw/2,-dh/2,dw,dh);ctx.restore();
     ctx.save();ctx.translate(W/2+dw/2+dx-8,ground-dh/2-6);ctx.scale(-(1-openP*.28),1);
     ctx.drawImage(SUM.door.c,-dw/2,-dh/2,dw,dh);ctx.restore();
-    souls.forEach((s,i)=>{
+    souls.forEach(s=>{
       const pull=clamp((t-1.1*K)/(1.2*K),0,1);
       const ang=s.ph+t*(1.2+pull*3.4);
       const rad=(1-pull)*(90+s.sc*120)+18;
@@ -2072,7 +2144,7 @@ function runSummon(canvas,unit,mode,onDone){
       g.addColorStop(0,'rgba(255,214,140,'+(.5*(1-emerge*.4))+')');g.addColorStop(.5,'rgba(194,42,24,.24)');g.addColorStop(1,'rgba(123,92,214,0)');
       ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
       const frame=emerge<.85?(Math.floor(t*9)%2?'walk0':'walk1'):'idle';
-      const hh=unitDraw(W/2,ground+6,sc,frame,1,emerge<.3?'#1a1424':null);
+      unitDraw(W/2,ground+6,sc,frame,1,emerge<.3?'#1a1424':null);
       if(emerge>=.3){
         ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle=unit.accent;ctx.lineWidth=3;
         ctx.beginPath();ctx.ellipse(W/2,ground+4,54*sc,15*sc,0,0,Math.PI*2);ctx.stroke();ctx.restore();
@@ -2280,14 +2352,15 @@ function openProfile(){
 }
 function openPatch(){
   openModal('<h3>อัปเดตล่าสุด — v1.0 Full Edition</h3><ul class="patchList">'+
-    '<li><b>อนิเมชันสุ่มใหม่:</b> ยูนิตทั่วไป<b>ลุกขึ้นจากหลุมศพ</b> ดินแตก ป้ายหลุมเอียง เศษดินกระจาย — ส่วนยูนิตพลังสูง (ซามูไร / เทพหมึก) <b>เดินออกจากประตูยมโลก</b> کهบานประตูเปิดออก แสงพุ่ง วิญญาณวนรอบ พร้อมแรงสั่นจอ</li>'+
-    '<li><b>แถบสถานะย้ายขึ้นบน:</b> เวอร์ชัน / Patch Notes / แฟชั่น v1.1 / เซฟอัตโนมัติ อยู่ใต้ชื่อเกม เห็นชัดทันที และป้ายเซฟกะพริบ “บันทึกแล้ว ✓” ทุกครั้งที่บันทึกจริง</li>'+
-    '<li><b>แลกโค้ดของขวัญ:</b> กรอกโค้ดไม่สนตัวพิมพ์เล็ก-ใหญ่ ใช้ได้ครั้งเดียวต่อเซฟ พร้อมรายการโค้ดที่ใช้แล้ว</li>'+
-    '<li><b>ขวดหมึกถาวร:</b> ปลดล็อกหลังผ่านด่าน 3 อัป 500 → 700 → 900 (+200 ต่อเลเวล) ทุกด่านเริ่มที่เลเวลนั้นทันที</li>'+
-    '<li><b>เรทกาชา:</b> ปราบผี 30% • มหาเทพ 28% • ซามูไร 24% • เทพหมึก 18% และการันตีตัวที่ยังไม่มีทุก 20 ครั้ง</li>'+
-    '<li><b>กาชาแฟชั่น:</b> แท็บตัวอย่างสกิน 6 ชุด พร้อมปุ่มแจ้งเตือนเมื่อ v1.1 มา</li>'+
-    '<li>สลับโทนภาพ 3 โหมด (ผสม / มังงะ / อนิเมะ) • ฟอนต์ TH Sarabun New • ฐานเราซ้าย บุกฐานผีขวา</li>'+
-    '<li>10 ด่าน + บอส 8 แบบ • ยูนิต 7 ตัว ทีม 5 ช่อง • ท้าดวลเพื่อนผ่านลิงก์ • ภารกิจรายวัน • ฉายา 5 ระดับ • สมุดภาพ</li>'+
+    '<li><b>ปรับสมดุลขวดหมึก (รอบนี้):</b> Lv.1–3 เท่าเดิม (14.5 / 20 / 25.5) แต่ <b>Lv.4 ขึ้นไปเร่งผลิต</b> → <b>36 / 46 / 58 / 72 / 88</b> หมึกต่อวินาที (Lv.8 เร็วขึ้น 66%) เก็บค่าเทพหมึก 2,000 ได้ใน ~23 วิ จากเดิม ~38 วิ และปล่อยต่อเนื่องทุกคูลดาวน์ได้จริง</li>'+
+    '<li>หน้าขวดหมึกมี<b>ตารางอัตราผลิตทั้ง 8 เลเวล</b> + ตัวเลข “กี่วินาทีต่อ 1 ตัว” ของซามูไร/เทพหมึก และในฉากโชว์ <b>+X หมึก/วิ</b> ใต้กระเป๋าหมึกตลอดเวลา</li>'+
+    '<li>AI ดวลคิดรายได้ตามเลเวลขวดเหมือนกัน (×0.9) เพื่อนที่เลเวลสูงยังสู้ได้สูสี</li>'+
+    '<li><b>อนิเมชันสุ่ม:</b> ยูนิตทั่วไปลุกจาก<b>หลุมศพ</b> ดินแตก ป้ายเอียง — ยูนิตตำนานเดินออกจาก<b>ประตูยมโลก</b> แสงพุ่ง วิญญาณวนรอบ จอสั่น</li>'+
+    '<li><b>แถบสถานะอยู่ใต้ชื่อเกม:</b> เวอร์ชัน / Patch Notes / แฟชั่น v1.1 / เซฟอัตโนมัติ (กะพริบ “บันทึกแล้ว ✓” ทุกครั้งที่บันทึกจริง)</li>'+
+    '<li><b>แลกโค้ดของขวัญ:</b> ไม่สนตัวพิมพ์เล็ก-ใหญ่ ใช้ได้ครั้งเดียวต่อเซฟ มีรายการโค้ดที่ใช้แล้ว</li>'+
+    '<li><b>ขวดหมึกถาวร:</b> ปลดล็อกหลังด่าน 3 อัป 500 → 700 → 900 (+200 ต่อเลเวล) ทุกด่านเริ่มที่เลเวลนั้นทันที</li>'+
+    '<li><b>เรทกาชา:</b> ปราบผี 30% • มหาเทพ 28% • ซามูไร 24% • เทพหมึก 18% การันตีตัวที่ยังไม่มีทุก 20 ครั้ง</li>'+
+    '<li>สลับโทนภาพ 3 โหมด • ฟอนต์ TH Sarabun New • ฐานเราซ้าย บุกฐานผีขวา • 10 ด่าน บอส 8 แบบ • ท้าดวลเพื่อน • ภารกิจรายวัน • ฉายา 5 ระดับ</li>'+
     '</ul><p style="text-align:center;margin-top:12px;font-weight:800;font-style:italic;color:var(--red)">— VR Disconnect</p>');
 }
 function openResetFlow(){
@@ -2422,7 +2495,7 @@ function startBattle(opts){
   }
   updateMusicState();
   banner(opts.duel?('ศึกท้าดวล! vs '+opts.duel.name):('ด่าน '+stage.n+' — '+stage.name),
-    (opts.duel?'ฐานเพื่อนอยู่ฝั่งขวา ลุย!':'บุกจากฐานซ้าย ยึดฐานผีฝั่งขวา!')+' • ขวดหมึกเริ่ม Lv.'+B.inkLv,1900,'info');
+    (opts.duel?'ฐานเพื่อนอยู่ฝั่งขวา ลุย!':'บุกจากฐานซ้าย ยึดฐานผีฝั่งขวา!')+' • ขวด Lv.'+B.inkLv+' ผลิต '+income(B.inkLv).toFixed(1)+'/วิ',2000,'info');
   addWord(640,240,'เริ่ม!!','special');
   AU.play('siren');
   if(firstTutorial)tutStart();
@@ -2472,8 +2545,11 @@ function tryUpgrade(){
   if(B.inkLv>=CFG.ECON.maxBottle){toast('ขวดหมึก MAX แล้ว!','warn');AU.play('error');return;}
   const cost=upCost(B.inkLv);
   if(B.wallet<cost){toast('หมึกไม่พออัปขวด (ต้องการ '+cost+')','warn');AU.play('error');return;}
-  B.wallet-=cost;B.inkLv++;AU.play('upgrade');
+  B.wallet-=cost;B.inkLv++;
+  const rate=income(B.inkLv).toFixed(1);
   addFloat(200,120,'ขวด Lv.'+B.inkLv+'!');
+  if(B.inkLv>=CFG.ECON.boostFrom){AU.play('boost');toast('⚡ ขวด Lv.'+B.inkLv+' ผลิต '+rate+' หมึก/วิ','success');}
+  else AU.play('upgrade');
   tutNotify('upgrade');
 }
 function fireCannon(side){
@@ -2522,7 +2598,7 @@ function spawnFriendUnit(){
   B.enemies.push(u);spawnPuff(u.x,'red',5);AU.play('spawn');
 }
 function aiThink(dt){
-  B.aiWallet=Math.min(CFG.DUEL.aiCap,B.aiWallet+CFG.DUEL.aiIncome(B.time)*dt);
+  B.aiWallet=Math.min(CFG.DUEL.aiCap,B.aiWallet+CFG.DUEL.aiIncome(B.time,B.aiLv)*dt);
   Object.keys(B.aiCd).forEach(k=>B.aiCd[k]=Math.max(0,B.aiCd[k]-dt));
   B.aiCharge=Math.min(100,B.aiCharge+CFG.CANNON.rate*0.8*dt);
   B.aiThinkT-=dt;
@@ -2684,7 +2760,7 @@ function showResult(){
     '<div class="rRow"><span>เวลาที่ใช้</span><b>'+mm+':'+ss+'</b></div>'+
     '<div class="rRow"><span>กำจัดผี</span><b>'+B.killCount+' ตัว</b></div>'+
     '<div class="rRow"><span>ปล่อยยูนิต</span><b>'+B.spawnCount+' ตัว</b></div>'+
-    '<div class="rRow"><span>ขวดหมึกที่เริ่ม</span><b>Lv.'+clamp(S.bottleLv,1,8)+'</b></div>'+
+    '<div class="rRow"><span>ขวดหมึกที่เริ่ม</span><b>Lv.'+clamp(S.bottleLv,1,8)+' ('+income(S.bottleLv).toFixed(1)+'/วิ)</b></div>'+
     lines.map(l=>'<div class="rRow"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>').join('')+'</div>'+
     '<div class="soulBig">'+icon('soul',20)+' +'+souls+' แต้มวิญญาณ</div><div class="ovBtns">';
   if(win&&!duel&&B.stageN<10)html+='<button class="btn btn-red" data-next>ด่านต่อไป ▶</button>';
@@ -3089,7 +3165,10 @@ function updateHUD(){
   if(H.lv!==B.inkLv){H.lv=B.inkLv;
     $('upLvTxt').textContent='Lv.'+B.inkLv;
     [...$('upPips').children].forEach((p,i)=>p.classList.toggle('on',i<B.inkLv));
-    $('upCostTxt').textContent=B.inkLv>=CFG.ECON.maxBottle?'MAX':upCost(B.inkLv);}
+    $('upCostTxt').textContent=B.inkLv>=CFG.ECON.maxBottle?'MAX':upCost(B.inkLv);
+    const rateEl=$('walletRate');
+    rateEl.textContent='+'+income(B.inkLv).toFixed(1)+'/วิ'+(B.inkLv>=CFG.ECON.boostFrom?' ⚡':'');
+    rateEl.classList.toggle('hot',B.inkLv>=CFG.ECON.boostFrom);}
   const upDis=B.inkLv>=CFG.ECON.maxBottle||B.wallet<upCost(B.inkLv);
   if(H.upDis!==upDis){H.upDis=upDis;$('inkUpBtn').disabled=upDis;}
   const ch=Math.floor(B.charge);
@@ -3312,7 +3391,7 @@ async function boot(){
   $('bootSplash').classList.add('gone');
   setTimeout(()=>{const s=$('bootSplash');if(s)s.remove();},600);
   if(recovered)toast('ข้อมูลเซฟเสียหาย — กู้คืนค่าเริ่มต้นอัตโนมัติแล้ว','warn');
-  else setTimeout(()=>toast('ใหม่! สุ่มกาชาแบบลุกจากหลุมศพ & ประตูยมโลก ⛩️','info'),900);
+  else setTimeout(()=>toast('⚡ ขวดหมึก Lv.4+ ผลิตไวขึ้นแล้ว — Lv.8 = 88 หมึก/วิ','info'),900);
   const friend=parseDuelParam();
   if(friend)setTimeout(()=>openDuelReceive(friend),500);
   else if(new URLSearchParams(location.search).get('duel')){toast('ลิงก์ท้าดวลไม่ถูกต้องหรือเสียหาย','error');cleanDuelURL();}
