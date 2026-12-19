@@ -54,6 +54,7 @@ main{flex:1;min-height:0;position:relative;z-index:2}
 .c-teal{background:linear-gradient(140deg,#7fd8d0,#3aa9a0);color:#0c2f2c}.c-blue{background:linear-gradient(140deg,#9fc4f5,#3f7fd8);color:#08203f}
 .c-vi{background:linear-gradient(140deg,#c3aef2,#7b5cd6);color:#1d1140}.c-ink{background:linear-gradient(140deg,#4a4460,#171512);color:#ffe9b8}
 .c-gold{background:linear-gradient(140deg,#ffe6a8,#d9a520);color:#2a1e04}.c-gy{background:var(--pp2);color:var(--ink2)}
+.c-beta{background:linear-gradient(140deg,#ff9a6a,#c22a18);color:#fff6ec;letter-spacing:.6px}
 .badge{position:absolute;top:-9px;right:-9px;width:25px;height:25px;background:var(--rd);color:#fff;border:2.5px solid var(--ink);border-radius:50% 42% 55% 45%;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;z-index:3;animation:bp 1s ease infinite alternate;box-shadow:2px 2px 0 var(--ink)}
 @keyframes bp{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.18) rotate(6deg)}}
 #gctrl{position:fixed;top:10px;right:12px;z-index:60;display:flex;gap:7px}
@@ -94,7 +95,6 @@ body.in-battle #upBar{display:none}
 .spc b{display:block;font-weight:800;font-size:clamp(1.3rem,5.4vw,1.85rem);color:var(--rd)}
 .spc span{display:block;margin-top:6px;font-weight:800;font-size:clamp(1rem,4.2vw,1.3rem);color:var(--am2)}
 .spc small{display:block;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--ink2)}
-/* ===== CUTSCENE ===== */
 #cut{position:fixed;inset:0;z-index:115;background:#0a0810;display:flex;align-items:center;justify-content:center;animation:cutIn .5s ease}
 @keyframes cutIn{from{opacity:0}to{opacity:1}}
 #cut.out{animation:cutOut .45s ease forwards}
@@ -103,8 +103,7 @@ body.in-battle #upBar{display:none}
 .cutUI{position:relative;z-index:2;width:min(94vw,760px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 clamp(24px,7vh,70px);pointer-events:none}
 .cutTag{position:absolute;top:clamp(18px,6vh,54px);left:50%;transform:translateX(-50%) rotate(-2deg);background:#fdfaf2;color:#171512;border:3px solid #171512;padding:4px 16px;font-weight:800;font-size:.82rem;letter-spacing:.5px;box-shadow:4px 4px 0 rgba(0,0,0,.6);opacity:0;animation:fadeUp .5s .25s ease forwards}
 .cutQ{font-weight:800;font-size:clamp(1.9rem,8.5vw,4.2rem);color:#fdfaf2;text-align:center;line-height:1.1;letter-spacing:-1px;
-text-shadow:0 0 26px rgba(224,168,40,.75),4px 4px 0 #171512,-3px -3px 0 #c22a18;
-opacity:0;transform:scale(.4) rotate(-8deg);margin-bottom:14px}
+text-shadow:0 0 26px rgba(224,168,40,.75),4px 4px 0 #171512,-3px -3px 0 #c22a18;opacity:0;transform:scale(.4) rotate(-8deg);margin-bottom:14px}
 .cutQ.pop{animation:qPop .7s cubic-bezier(.2,1.7,.4,1) forwards,qShake 2.6s 1s ease-in-out infinite}
 @keyframes qPop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}60%{opacity:1;transform:scale(1.16) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(-1.5deg)}}
 @keyframes qShake{0%,100%{transform:scale(1) rotate(-1.5deg)}50%{transform:scale(1.03) rotate(1deg)}}
@@ -136,6 +135,8 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 .abtn{cursor:pointer;transition:transform .12s}.abtn:hover{transform:rotate(-1.4deg) scale(1.05)}
 .sdot{width:9px;height:9px;border-radius:50%;background:#0c3f1c;animation:sp 2.2s infinite}
 #saveChip.flash{background:linear-gradient(140deg,#a8e6b8,#3f9d4f);color:#06240f}
+.betaNote{width:100%;text-align:center;font-size:.82rem;font-weight:600;color:var(--ink2);background:linear-gradient(150deg,#fff6e0,#ffe9c4);border:2.5px dashed var(--am2);border-radius:10px;padding:8px 12px;line-height:1.6}
+.betaNote b{color:var(--rd2)}
 .arow{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fffdf6;flex-wrap:wrap;justify-content:center}
 .alab{font-weight:800;font-size:.9rem}.aseg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .aseg .btn{min-width:110px}.aseg .btn.on{background:linear-gradient(150deg,#d63a24,var(--rd2));color:#fff8ee}
@@ -150,7 +151,9 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 .pch{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
 .mg{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.mg .btn{width:100%;font-size:1rem;padding:13px 10px}
 #btnPlay{width:100%;font-size:1.35rem;padding:15px}
-#btnRedeem{width:100%}
+#btnGift,#btnRedeem{width:100%}
+#btnGift{font-size:1.05rem}
+#btnGift.claimed{filter:saturate(.7)}
 .mf{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mc{font-weight:700;font-style:italic;color:var(--rd);transform:rotate(-2deg);font-size:.95rem}
 .w100{width:100%}
@@ -274,6 +277,32 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 .bdp{color:var(--gn);font-size:.88rem;text-align:left;width:100%;font-weight:700}
 .bdc{color:var(--rd);font-size:.88rem;text-align:left;width:100%;font-weight:700}
 .bdd{font-size:.9rem;color:var(--ink2);text-align:left;font-weight:500;line-height:1.6}
+/* ===== ของขวัญเบต้า + จดหมายขอบคุณ ===== */
+.letter{background:linear-gradient(160deg,#fffdf6,#f6efe0);border:3px solid var(--ink);border-radius:14px 5px 16px 6px/6px 15px 7px 14px;padding:16px 18px;box-shadow:5px 6px 0 rgba(23,21,18,.85);position:relative}
+.letter::before{content:"";position:absolute;left:14px;right:14px;top:8px;height:2px;background:repeating-linear-gradient(90deg,var(--gy2) 0 6px,transparent 6px 12px);opacity:.6}
+.letter h4{font-weight:800;font-size:1.22rem;color:var(--rd);margin:6px 0 8px;letter-spacing:-.3px}
+.letter p{font-size:.93rem;line-height:1.8;color:var(--ink2);font-weight:500;margin-bottom:9px}
+.letter p b{color:var(--ink);font-weight:800}
+.letter .sign{text-align:right;font-weight:800;font-style:italic;color:var(--rd);font-size:.95rem;margin-top:4px}
+.letter .heart{position:absolute;top:-14px;right:-10px;width:38px;height:38px;background:linear-gradient(150deg,#ff8fb6,#c22a18);border:3px solid var(--ink);border-radius:50% 44% 52% 46%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
+.devNote{display:flex;align-items:center;gap:9px;background:linear-gradient(150deg,#2a2036,#4a3557);color:#ffe9b8;border:3px solid var(--ink);border-radius:12px 4px 12px 5px;padding:10px 13px;box-shadow:4px 4px 0 var(--ink);font-size:.86rem;font-weight:600;line-height:1.6}
+.devNote svg{width:22px;height:22px;flex:none;color:#ffd98a}
+.devNote b{color:#ffd98a;font-weight:800}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px}
+.gCard{position:relative;background:#fffdf6;border:3px solid var(--ink);border-radius:13px 5px 14px 6px/6px 14px 6px 13px;padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 5px 0 var(--ink);transition:transform .12s}
+.gCard:hover{transform:rotate(-.5deg) translateY(-2px)}
+.gCard.sel{background:linear-gradient(155deg,#fff6dd,#ffe6a8);outline:3px solid var(--am);outline-offset:2px}
+.gCard.dim{filter:grayscale(.7);opacity:.6}
+.gTop{display:flex;align-items:center;gap:9px}
+.gIcon{width:42px;height:42px;flex:none;border:2.5px solid var(--ink);border-radius:11px 4px 11px 4px;display:flex;align-items:center;justify-content:center;background:#fff}
+.gIcon svg{width:23px;height:23px}
+.gName{font-weight:800;font-size:1rem;line-height:1.2}
+.gTag{font-size:.68rem;font-weight:800;color:#fff;background:var(--ink);border-radius:7px 3px 7px 3px;padding:1px 7px;display:inline-block;margin-top:3px}
+.gDesc{font-size:.8rem;color:var(--ink2);font-weight:500;line-height:1.55}
+.gList{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.83rem;font-weight:700;color:var(--gn)}
+.gList li{padding-left:18px;position:relative}
+.gList li::before{content:"✦";position:absolute;left:0;color:var(--am2)}
+.gPick{position:absolute;top:-11px;right:-8px;background:linear-gradient(150deg,#f5cf6a,#a97c14);color:#2a1e04;border:2.5px solid var(--ink);border-radius:8px 3px 8px 3px;font-size:.64rem;font-weight:800;padding:1px 8px;transform:rotate(5deg);box-shadow:2px 2px 0 var(--ink)}
 #btop{display:flex;align-items:center;gap:9px;padding:8px 272px 8px 12px;background:var(--pp2);border-bottom:3px solid var(--ink);min-height:50px;flex:none;z-index:5}
 #stag{font-size:.94rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 #ttxt,#ktxt{font-size:.88rem;flex:none}
@@ -347,7 +376,7 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 #mroot{position:fixed;inset:0;z-index:90;pointer-events:none}
 .scrim{position:absolute;inset:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(rgba(23,21,18,.45) 1.2px,transparent 1.4px) 0 0/9px 9px,rgba(23,21,18,.4);animation:fi .2s}
 @keyframes fi{from{opacity:0}to{opacity:1}}
-.mp{width:min(94vw,580px);max-height:86vh;overflow-y:auto;background:var(--pp);padding:20px;animation:sIn .28s cubic-bezier(.2,1.5,.4,1)}
+.mp{width:min(94vw,600px);max-height:86vh;overflow-y:auto;background:var(--pp);padding:20px;animation:sIn .28s cubic-bezier(.2,1.5,.4,1)}
 .mp h3{font-weight:800;font-size:1.35rem;margin-bottom:10px;text-align:center;letter-spacing:-.3px}
 .mclose{position:absolute;top:8px;right:8px;width:38px;height:38px;z-index:5;min-height:0;padding:0}
 .mb{display:flex;flex-direction:column;gap:12px}
@@ -366,8 +395,9 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 .duu canvas{width:52px;height:52px}.duu span{font-size:.58rem;line-height:1.2;text-align:center;font-weight:600}.duu b{font-size:.7rem;color:var(--rd)}
 .duu .de2{position:absolute;top:-8px;right:-6px;background:var(--ink);color:#ffd98a;border:2px solid var(--ink);border-radius:7px;font-size:.54rem;font-weight:800;padding:0 5px;transform:rotate(6deg)}
 .lbox{width:100%;font-size:.72rem;padding:8px;border:2.5px dashed var(--ink);border-radius:8px;background:#fffdf6;color:var(--ink2);word-break:break-all;user-select:text;-webkit-user-select:text}
-.plist{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;font-weight:500;line-height:1.6}
+.plist{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.92rem;font-weight:500;line-height:1.65}
 .plist li{padding-left:22px;position:relative}.plist li::before{content:"✦";position:absolute;left:0;color:var(--rd)}
+.plist li b{color:var(--rd2)}
 .da{text-align:center}.da .df{font-weight:800;font-size:clamp(1.2rem,5vw,1.75rem);color:var(--rd);line-height:1.35}
 .rhint{font-size:.84rem;color:var(--ink2);text-align:center;font-weight:500;line-height:1.6}
 .rrow{display:flex;gap:8px}.rinput{flex:1;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;font-size:1.05rem}
@@ -404,17 +434,18 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 #bbar{flex-direction:column;gap:6px;padding:6px}.ic{justify-content:center}.urow{justify-content:flex-start}
 .ubtn{width:63px;height:83px}.ubtn canvas{width:45px;height:45px}.ubtn .uc2{font-size:.68rem}
 .can{width:66px;height:66px}.wal{min-width:80px}.wal .wt{font-size:.98rem}.ub{min-width:74px;font-size:.62rem}
-.mg{gap:9px}.mg .btn{font-size:.9rem;padding:11px 6px}#btnPlay{font-size:1.15rem}
+.mg{gap:9px}.mg .btn{font-size:.9rem;padding:11px 6px}#btnPlay{font-size:1.15rem}#btnGift{font-size:.95rem}
 .mfig canvas{width:70px;height:70px}.stamp{top:0;right:0}
 .aseg .btn{min-width:94px;font-size:.78rem;padding:6px 8px}.sbar{gap:7px;padding:9px 10px}.sbar .chip,.sbar .btn-sm{font-size:.74rem;padding:3px 9px}
 .ds{width:64px;height:92px}.ds canvas{width:38px;height:38px}.ds .dn{font-size:.48rem}
 .sgrid{grid-template-columns:1fr}.sn{width:42px;height:42px;font-size:1.2rem}
 .rg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.bg2{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
-.fg{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}.eg{grid-template-columns:1fr}
+.fg{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}.eg{grid-template-columns:1fr}.gGrid{grid-template-columns:1fr}
 .tb{min-width:calc(50% - 4px);flex:none;font-size:.82rem}.pch .chip{font-size:.7rem;padding:2px 8px}
 #toast{top:56px}.rrow{flex-direction:column}.gc{width:130px;padding:10px}.gc canvas{width:70px;height:70px}
 .ih,.ir{grid-template-columns:54px 1fr 1fr;font-size:.76rem;padding:5px 8px}.upc canvas{width:58px;height:58px}
 .upbs{flex-direction:row;width:100%;justify-content:flex-end}.spc{padding:16px 20px}
+.letter{padding:14px}.letter p{font-size:.9rem;line-height:1.75}
 }
 @media(max-width:430px){#gctrl{gap:4px}.iconBtn{width:36px;height:36px}.iconBtn svg{width:18px;height:18px}#btop{padding:6px 198px 6px 8px}#ktxt{display:none}.scf .chip{font-size:.66rem;padding:2px 7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -452,7 +483,7 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 <g id="i-bug"><path d="M8 8L16 8L16 16A4 4 0 0 1 8 16ZM12 4L12 8M6 10L3 8M18 10L21 8M6 14L3 14M18 14L21 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
 <g id="i-key"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12L21 12M18 12L18 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 <g id="i-rift"><path d="M12 2L8 10L14 12L9 22M12 2L16 10L10 12L15 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
-<g id="i-pen"><path d="M4 20L7 13L17 3L21 7L11 17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 13L11 17M4 20L9 18" stroke="currentColor" stroke-width="1.8"/></g>
+<g id="i-hammer"><path d="M14 3L21 10L18 13L11 6ZM11 6L4 13L7 16L14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 15L3 21L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 </defs></svg>
 
 <div id="app">
@@ -483,11 +514,12 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 <h1 class="gt"><span class="t1">ขี้ก้างแมน</span><span class="vs">ปะทะ</span><span class="t2">ผีขี้ก้าง</span></h1>
 <div class="stamp" id="cred1">by VR Disconnect</div>
 <p class="tl">สงครามหมึกต่อหมึก <b>20 ด่าน</b> — ฝ่า<b>มิติรอยแยกหมึก</b> เผชิญหน้า<b>พระเจ้าผู้ลบกระดาษ</b> และ раскрытьตัวตนของ<b>นักเดินทางข้ามมิติ</b>!</p></div>
-<div class="sbar panel rf"><span class="chip vc" id="verChip">v1.2.0</span>
+<div class="sbar panel rf"><span class="chip c-beta">BETA</span><span class="chip vc" id="verChip">v1.2.2</span>
 <button id="btnPatch" class="btn btn-sm btn-amber">มีอะไรใหม่?</button>
+<button id="btnThanks" class="btn btn-sm btn-teal">จดหมายถึงผู้ร่วมเทส</button>
 <button id="btnUpd" class="btn btn-sm"><svg viewBox="0 0 24 24"><use href="#i-ref"/></svg>ตรวจอัปเดต</button>
-<button id="btnFash" class="chip c-vi abtn"><svg viewBox="0 0 24 24"><use href="#i-shirt"/></svg>แฟชั่นเร็ว ๆ นี้</button>
 <span id="saveChip" class="chip c-teal"><i class="sdot"></i><b id="saveTxt">เซฟอัตโนมัติ</b></span></div>
+<div class="betaNote">เวอร์ชันนี้คือ <b>เบต้าสำหรับช่วยกันเทส</b> — ยังไม่ใช่เกมเวอร์ชันจริง<br><b>เวอร์ชันจริงกำลังอยู่ในช่วงพัฒนา</b> ขอบคุณทุกคนที่เข้ามาเล่นและช่วยหาบั๊กให้กัน 🖤</div>
 <div class="arow panel rf"><span class="alab">โทนภาพ:</span><div class="aseg" id="aseg">
 <button class="btn btn-sm" data-art="blend">ผสมสองสไตล์</button><button class="btn btn-sm" data-art="manga">หมึกมังงะ</button><button class="btn btn-sm" data-art="anime">อนิเมะสีสด</button></div></div>
 <div class="pc panel rf" id="pcard"><div class="av" id="mAv"></div><div class="pi">
@@ -497,7 +529,8 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 <span class="chip c-blue"><svg viewBox="0 0 24 24"><use href="#i-bottle"/></svg><b id="mBot">Lv.1</b></span>
 <span class="chip c-vi"><svg viewBox="0 0 24 24"><use href="#i-rift"/></svg><b id="mProg">0/20</b></span></div></div>
 <button id="btnPlay" class="btn btn-red"><svg viewBox="0 0 24 24"><use href="#i-sword"/></svg>ออกสู้! (ด่าน 1–20)</button>
-<button id="btnRedeem" class="btn btn-teal"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg>แลกโค้ดของขวัญ<span id="rdBadge" class="badge hidden">!</span></button>
+<button id="btnGift" class="btn btn-gold"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg><span id="giftTxt">เลือกของขวัญขอบคุณผู้ร่วมเทส</span><span id="gfBadge" class="badge hidden">!</span></button>
+<button id="btnRedeem" class="btn btn-teal hidden"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg>แลกโค้ดของขวัญ<span id="rdBadge" class="badge hidden">!</span></button>
 <div class="mg"><button id="btnDeck" class="btn"><svg viewBox="0 0 24 24"><use href="#i-team"/></svg>จัดทีม 5 ช่อง</button>
 <button id="btnCamp" class="btn btn-amber"><svg viewBox="0 0 24 24"><use href="#i-gacha"/></svg>ค่ายฝึก &amp; กาชา</button>
 <button id="btnEvo" class="btn btn-ink"><svg viewBox="0 0 24 24"><use href="#i-evo"/></svg>วิวัฒนาการ<span id="evBadge" class="badge hidden">!</span></button>
@@ -566,19 +599,29 @@ body[data-art=manga] .gt .t2{color:#2b2b2b;text-shadow:3px 3px 0 rgba(23,21,18,.
 
 <script>
 (function(){'use strict';
-const APP_VERSION='1.2.0',APP_BUILD='2026-12-19f';
-/* ★ REDEEM_CODES — เพิ่มโค้ดเองได้ที่นี่ (type: souls|unit) ★ */
+const APP_VERSION='1.2.2',APP_BUILD='2026-12-19h';
+/* ระบบแลกโค้ด: ปิดไว้ (ยัง ไม่แจกโค้ด) — ระบบ "เลือกของขวัญ" ด้านล่างเปิดใช้งานแทน */
 const REDEEM_CODES=[
 {code:'VRDISCONNECT',type:'souls',amount:400,label:'400 แต้มวิญญาณ'},
 {code:'STICKMAN99',type:'souls',amount:50,label:'50 แต้มวิญญาณ'},
 {code:'INKGOD',type:'unit',unitId:4,fallbackSouls:800,label:'ปลดล็อกขี้ก้างปราบผี (มีแล้วรับ 800)'},
-{code:'TRUEFORM',type:'souls',amount:600,label:'600 แต้มวิญญาณ'},
-{code:'AUTOFARM',type:'souls',amount:350,label:'350 แต้มวิญญาณ'},
-{code:'RIFTWALKER',type:'unit',unitId:10,fallbackSouls:1400,label:'ปลดล็อกนักเดินทางข้ามมิติ (มีแล้วรับ 1,400)'},
-{code:'AUTHORPEN',type:'unit',unitId:11,fallbackSouls:1600,label:'ปลดล็อกจอมราชันย์ผู้เขียนชะตา (มีแล้วรับ 1,600)'},
-{code:'ERASER',type:'souls',amount:1200,label:'1,200 แต้มวิญญาณ — ต่อต้านพระเจ้าผู้ลบกระดาษ'}];
+{code:'TRUEFORM',type:'souls',amount:600,label:'600 แต้มวิญญาณ'}];
 const ADMIN_PASS='v1234';
 const CFG={SAVE_KEY:'kk_vs_ghost_v1',FONT:'"TH Sarabun New",Sarabun,sans-serif',
+CODES_ENABLED:false,BETA:true,
+GIFTS:[
+{id:'souls',name:'ถุงหมึกวิญญาณ',tag:'สายฟาร์ม',icon:'soul',accent:'#f0a92c',
+desc:'แต้มก้อนใหญ่สุดในกล่อง เอาไปอัปเลเวลยูนิตหรือขวดหมึกได้อิสระ เหมาะกับคนที่ยังวางแผนทีมไม่ลงตัว',
+items:['+2,500 แต้มวิญญาณ'],souls:2500},
+{id:'front',name:'ชุดเกราะแนวหน้า',tag:'สายtank',icon:'shield',accent:'#3f6fd0',
+desc:'ได้ทั้งถังและมือปราบผีไว้ยันแนว immediately ใช้ลุยด่าน 11+ ที่ศัตรูเกราะหนาได้สบายขึ้น',
+items:['ปลดล็อก ขี้ก้างปราบผี (4)','ปลดล็อก มหาเทพขี้ก้าง (5)','+800 แต้มวิญญาณ'],units:[4,5],souls:800},
+{id:'arcane',name:'คัมภีร์พู่กันสวรรค์',tag:'สายเวทย์',icon:'rift',accent:'#7fd8ff',
+desc:'รับจอมเวทย์ฝนหมึกแช่แข็งเข้าทีมทันที ไม่ต้องรอกาชา ไม่ต้องรอด่าน 12 — ยิงไกล 520 หยุดศัตรูได้ทั้งกลุ่ม',
+items:['ปลดล็อก จอมเวทย์พู่กันสวรรค์ (8)','+600 แต้มวิญญาณ'],units:[8],souls:600},
+{id:'engine',name:'เครื่องยนต์หมึก',tag:'สายเร่งรอบ',icon:'bottle',accent:'#2fa8a0',
+desc:'ดันขวดหมึกถาวรขึ้น 3 เลเวล ทุกด่านจะเริ่มด้วยรายได้หมึกที่สูงขึ้นทันที เหมาะกับคนชอบปล่อยตัวรัว ๆ',
+items:['ขวดหมึกถาวร +3 เลเวล','+1,000 แต้มวิญญาณ'],bottle:3,souls:1000}],
 ART:[{id:'blend',name:'ผสมสองสไตล์',tag:'ผสม'},{id:'manga',name:'หมึกมังงะ',tag:'มังงะ'},{id:'anime',name:'อนิเมะสีสด',tag:'อนิเมะ'}],
 BOTTLE:{unlock:3,cost:l=>500+(l-1)*200},EVO_LV:10,MYTH_STAGE:12,OVER_STAGE:18,CUT_STAGE:16,SWEEP_DAY:5,AUTO:{tick:.22,reserve:60},
 W:{w:1280,pB:105,eB:1175,pS:175,eS:1105,reach:70,k:.62},BASE_HP:3600,CAP:24,LVM:.15,MAXLV:20,
@@ -627,7 +670,7 @@ desc:'อวตารหมึกทอง-ดำ ออร่าพู่กั
 evo:{name:'ราชันย์ผู้สร้างโลก • ปฐมบท',role:'เทพบรรพกาล • ปฐมบทแห่งหมึก',cost:2200,hpX:1.5,atkX:1.5,periodX:.9,scale:1.9,sw:5.6,accent:'#ffd76a',weapon:'fists',aoe:150,baseHeal:80,slowImmune:true,kbImmune:true,statusImmune:true,ring:true,ringGold:true,robe:true,look:{creator:true},desc:'ออร่าทองขยายเป็นวงจักรวาล ทุบทีเดียวผีหายทั้งกลุ่ม',pros:'AoE 150 • ซ่อมฐาน 80 • ATK +50%',cons:'ต้องเก็บแต้มมหาศาล'}},
 {id:10,key:'dimension',name:'ขี้ก้างนักเดินทางข้ามมิติ',role:'超越 • ดาบแหวกมิติ',rarity:5,overlord:true,accent:'#9a7ce8',cost:2100,cd:18,hp:980,atk:265,range:70,speed:88,period:1.35,scale:1.25,sw:4,weapon:'riftblade',
 pierce:true,blinkStrike:true,slowImmune:true,statusImmune:true,look:{cloak:true,rift:true},scarf:true,
-desc:'เงาปริศนาจากคัทซีนด่าน 16 — สวมผ้าคลุมพู่กันขาดวิ่น ถือดาบแหวกมิติ วาร์พข้ามแนวหน้าไปฟันบอสแนวหลังได้ทันที และดาเมจทะลุเกราะทุกชนิด',
+desc:'เงาปริศนาจากคัทซีนด่าน 16 — สวมผ้าคลุมพู่กันขาดวิ่น ถือดาบแหวกมิติ วาร์ปข้ามแนวหน้าไปฟันบอสแนวหลังได้ทันที และดาเมจทะลุเกราะทุกชนิด',
 pros:'วาร์ปหาบอส • ทะลุเกราะ 100% • กันสถานะ • เร็ว',cons:'เลือดปานกลาง อย่าวางเดี่ยวกลางฝูง',
 evo:{name:'นักเดินทางข้ามมิติ • ผู้ไร้พรมแดน',role:'超越 • ดาบฉีกภพ',cost:2000,hpX:1.45,atkX:1.45,periodX:.85,speedX:1.12,scale:1.4,sw:4.6,accent:'#c3aef2',weapon:'riftblade',pierce:true,blinkStrike:true,crit:.3,critX:2.4,slowImmune:true,statusImmune:true,look:{cloak:true,rift:true},scarf:true,
 desc:'ผ้าคลุมกลายเป็นรอยแยกเดินได้ วาร์ปถี่ขึ้นและฟันคริติคอลฉีกมิติ',pros:'คริ 30% x2.4 • วาร์ปถี่ขึ้น • ATK +45%',cons:'ต้องผ่านด่าน 18 ก่อนถึงจะคุ้มลงทุน'}},
@@ -647,10 +690,10 @@ gold:{key:'gold',name:'ผีขี้ก้างเกราะทองคำ
 phantom:{key:'phantom',name:'มารเงาหมึกดำ',hp:190,atk:12,speed:148,range:42,period:1,bounty:24,scale:1.05,sw:3.2,float:true,suicide:{dmg:250,aoe:150},look:{base:'plain',phantom:true},isGhost:true,desc:'เงาหมึกดำลอยพุ่งเข้าประชิดแล้วระเบิดตัวเองใส่ทั้งกลุ่ม',pros:'เร็วจัด • ระเบิด AoE 150',cons:'เลือดบาง ยิงตกก่อนถึงแนวหน้าได้'},
 voidwalker:{key:'voidwalker',name:'ผีขี้ก้างมิติมืด',hp:340,atk:46,speed:70,range:46,period:1.1,bounty:44,scale:1.08,sw:3.4,float:true,blink:{every:5.5},statusImmune:true,look:{base:'plain',rift:true,phantom:true},isGhost:true,
 desc:'ผีที่เดินทะลุรอยแยกมิติ วาร์ปข้ามแนวหน้าไปโผล่ข้างตัวยิงไกลแนวหลังของคุณทันที — ถังแนวหน้าหนาแค่ไหนก็กันไม่ได้',
-pros:'วาร์ปข้ามแนวหน้า • เล็งตัวยิงไกลก่อน • กันสถานะ',cons:'เลือดไม่หนา ใช้ตัวยิงไกลระยะประชิดหรือดาบแหวกมิติสวนกลับ'},
+pros:'วาร์ปข้ามแนวหน้า • เล็งตัวยิงไกลก่อน • กันสถานะ',cons:'เลือดไม่หนา ใช้ดาบแหวกมิติสวนกลับ'},
 chimera:{key:'chimera',name:'อสูรหมึกกลายพันธุ์',hp:820,atk:38,speed:34,range:56,period:1.9,bounty:56,combo:2,poison:{dps:26,dur:4},scale:1.6,sw:4.4,look:{base:'plain',chimera:true},isGhost:true,
 desc:'อสูรหมึกสองหัวตัวใหญ่ ฟาดเป็นชุดคอมโบ 2 จังหวะแล้วพ่นหมึกพิษกัดเลือดต่อเนื่องอีก 4 วินาที',
-pros:'คอมโบ 2 ฮิต • พิษ DoT 26/วิ • เลือดหนา',cons:'เดินช้า ต้านกระเด็นไม่ได้ออกนอกแนว'}},
+pros:'คอมโบ 2 ฮิต • พิษ DoT 26/วิ • เลือดหนา',cons:'เดินช้า ผลักออกนอกแนวได้'}},
 BOSSES:{
 pretBig:{key:'pretBig',name:'ผีเปรตยักษ์',boss:true,accent:'#5c4a8f',hp:2800,atk:85,speed:30,range:240,period:2.2,bounty:160,scale:2.2,sw:3.6,proj:'bolt',look:{base:'pret'},isGhost:true,desc:'เปรตสูงเสียดฟ้า ยิงไกลข้ามซอย',pros:'ยิงไกล เลือดหนา',cons:'ช้า เป็นเป้านิ่ง'},
 skullBig:{key:'skullBig',name:'ผีหัวกะโหลกยักษ์',boss:true,accent:'#8fa3b5',hp:4300,atk:72,speed:24,range:46,period:1.7,bounty:200,armor:.6,scale:2.2,sw:4,look:{base:'skull',plate:true},isGhost:true,desc:'กะโหลกไซซ์ XL เกราะหนาเป็นกำแพงวัด',pros:'เกราะ + เลือดมหาศาล',cons:'ช้ามาก'},
@@ -662,7 +705,7 @@ reaper:{key:'reaper',name:'ยมทูตขี้ก้าง',boss:true,accen
 overlord:{key:'overlord',name:'จักรพรรดิผีขี้ก้าง',boss:true,accent:'#8f1d12',hp:21500,atk:230,speed:26,range:110,period:2.2,bounty:600,aoe:150,scale:3.4,sw:5,roar:true,look:{base:'plain',crown:true,cape:true,robe:true,redEyes:true,redCape:true},isGhost:true,desc:'บอสด่าน 10 คำรามผลักทั้งกองทัพแล้วเรียกผีเสริม',pros:'AoE กว้าง คำรามผลัก',cons:'คำรามได้ครั้งเดียว'},
 goldGeneral:{key:'goldGeneral',name:'ขุนพลผีเกราะทอง',boss:true,accent:'#e0a828',hp:15000,atk:205,speed:34,range:100,period:1.8,bounty:700,armor:.34,kbImmune:true,aoe:125,scale:2.9,sw:5,look:{base:'skull',plate:true,gold:true,crown:true},isGhost:true,desc:'ขุนพล clad เกราะทองทั้งตัว เดินดันแนวหน้าไม่หยุดสักก้าว',pros:'เกราะ 66% • ต้านกระเด็น • AoE 125',cons:'ไม่มีสกิลระยะไกล ใช้ดาบทะลุเกราะคุ้มสุด'},
 reaperTwin:{key:'reaperTwin',name:'แฝดนรกยมทูตขี้ก้าง',boss:true,accent:'#8f1d12',hp:9800,atk:200,speed:46,range:95,period:1.7,bounty:520,crit:.35,critX:3,scale:2.3,sw:4.2,look:{base:'plain',scythe:true,cape:true,redEyes:true,redCape:true,twin:true},isGhost:true,desc:'ยมทูตฝาแฝดออกมาพร้อมกันสองตัว คริทีเดียวเลือดหายครึ่งหลอด',pros:'มา 2 ตัว • คริ 35% x3',cons:'ไม่มีเกราะ ใช้ AoE กวาดคู่คุ้มสุด'},
-soulEater:{key:'soulEater',name:'จอมมารหมึกกลืนวิญญาณ',boss:true,accent:'#7b5cd6',hp:17500,atk:235,speed:30,range:105,period:1.9,bounty:820,aoe:135,lifesteal:.4,scale:3,sw:5,look:{base:'plain',phantom:true,crown:true,redEyes:true},isGhost:true,desc:'จอมมารที่ดูดเลือด:yูนิตเราทุกครั้งที่ตีโดน ยิ่งตีนานยิ่งฟื้น',pros:'ดูดเลือด 40% • AoE 135',cons:'ไม่ต้านกระเด็น ผลักออกตัดจังหวะได้'},
+soulEater:{key:'soulEater',name:'จอมมารหมึกกลืนวิญญาณ',boss:true,accent:'#7b5cd6',hp:17500,atk:235,speed:30,range:105,period:1.9,bounty:820,aoe:135,lifesteal:.4,scale:3,sw:5,look:{base:'plain',phantom:true,crown:true,redEyes:true},isGhost:true,desc:'จอมมารที่ดูดเลือดยูนิตเราทุกครั้งที่ตีโดน ยิ่งตีนานยิ่งฟื้น',pros:'ดูดเลือด 40% • AoE 135',cons:'ไม่ต้านกระเด็น ผลักออกตัดจังหวะได้'},
 revivedLegion:{key:'revivedLegion',name:'กองทัพจักรพรรดิผีคืนชีพ',boss:true,accent:'#e0a828',hp:16000,atk:210,speed:28,range:110,period:2,bounty:900,aoe:140,scale:3.1,sw:5,summon:{key:'overlord',every:20,count:1,elite:true,first:3},look:{base:'plain',crown:true,cape:true,robe:true,redEyes:true,gold:true},isGhost:true,desc:'แม่ทัพที่ปลุกจักรพรรดิผีคืนชีพเป็นลูกน้องทุก 20 วินาที',pros:'เรียกเสริมซ้ำ ๆ • AoE 140',cons:'ตัวเองไม่มีเกราะ ทุ่มใส่แม่ทัพก่อน'},
 voidBrush:{key:'voidBrush',name:'มหาเทพเจ้าแห่งความว่างเปล่า',boss:true,accent:'#e0a828',hp:27000,atk:300,speed:22,range:150,period:2.1,bounty:1500,aoe:200,kbImmune:true,statusImmune:true,scale:4.6,sw:6,look:{base:'void'},isGhost:true,inkDrain:{every:13},laneWave:{every:9,dmgX:.8},desc:'พู่กันยักษ์ดำ-ทอง-แดง ลบหยดหมึกในกระเป๋าทุก 13 วิ และปล่อยคลื่นกวาดทั้งเลนทุก 9 วิ',pros:'ลบหมึกทั้งกระเป๋า • คลื่นทั้งเลน',cons:'ช่วงร่ายระหว่างสกิลเป็นช่องว่าง'},
 riftGuardian:{key:'riftGuardian',name:'ผู้พิทักษ์รอยแยกมิติ',boss:true,accent:'#9a7ce8',hp:24000,atk:250,speed:30,range:120,period:1.9,bounty:1100,aoe:160,kbImmune:true,scale:3.2,sw:5.2,blink:{every:9},
@@ -675,7 +718,7 @@ pros:'มา 3 ตัว • คอมโบ 2 • พิษแรง 34/วิ'
 shadowLord:{key:'shadowLord',name:'จอมบงการแห่งเงามืด',boss:true,accent:'#5b3fb0',hp:26000,atk:240,speed:26,range:230,period:2.3,bounty:1250,aoe:150,lifesteal:.25,scale:3.3,sw:5.2,
 summon:{key:'voidwalker',every:12,count:2,first:4},look:{base:'plain',phantom:true,crown:true,cape:true,redEyes:true},isGhost:true,
 desc:'จอมบงการที่สั่งเงามืดบุกแนวหลังคุณ เรียกผีมิติมืด 2 ตัวทุก 12 วินาที พร้อมดูดเลือด:yูนิตที่ตีโดน',
-pros:'เรียกผีวาร์ปไม่หยุด • ดูดเลือด 25% • ยิงไกล',cons:'เลือด:yูนิตเดี่ยวไม่หนา ใช้ดาบแหวกมิติวาร์ปไปเก็บแม่ทัพตรง ๆ'},
+pros:'เรียกผีวาร์ปไม่หยุด • ดูดเลือด 25% • ยิงไกล',cons:'ทุ่มดาบแหวกมิติไปเก็บแม่ทัพตรง ๆ ได้'},
 deathGod:{key:'deathGod',name:'เทพเจ้าแห่งความตายขี้ก้าง',boss:true,accent:'#4a3b6f',hp:30000,atk:290,speed:30,range:130,period:1.8,bounty:1500,aoe:175,crit:.35,critX:3,kbImmune:true,scale:3.6,sw:5.6,
 reap:{every:15,hpFrac:.28},look:{base:'plain',scythe:true,cape:true,crown:true,redEyes:true,redCape:true},isGhost:true,
 desc:'เทพความตายถือเคียวพู่กันยักษ์ ทุก 15 วินาทีจะเกี่ยววิญญาณยูนิตที่เลือดต่ำกว่า 28% ทิ้งทันทีทั้งกองทัพ',
@@ -709,6 +752,7 @@ STAGES:[
 DUEL:{hp:4800,aiStart:250,aiInc:(t,l)=>CFG.ECON.income(clamp(Math.round(l||1),1,8))*.9+Math.min(10,t*.04),aiCap:4300},
 TITLES:[
 {id:'rookie',name:'ขี้ก้างฝึกหัด',cond:'ฉายาเริ่มต้น',check:()=>true},
+{id:'betatester',name:'ผู้ร่วมบุกเบิกเบต้า',cond:'เข้าเล่นในเวอร์ชันเบต้า',check:()=>true},
 {id:'hunter',name:'นักล่าวิญญาณ',cond:'ผ่านด่าน 3',check:s=>!!s.cleared[3]},
 {id:'brushmage',name:'จอมขมังเวทย์พู่กัน',cond:'ปลดล็อกยูนิต 5 ตัว',check:s=>Object.values(s.units).filter(u=>u.unlocked).length>=5},
 {id:'overlordbane',name:'ผู้พิชิตจักรพรรดิผี',cond:'ชนะด่าน 10',check:s=>!!s.cleared[10]},
@@ -732,6 +776,9 @@ const b64d=s=>{const x=atob(s),b=new Uint8Array(x.length);for(let i=0;i<x.length
 const U=id=>CFG.UNITS.find(u=>u.id===id),T=id=>CFG.TITLES.find(t=>t.id===id)||CFG.TITLES[0];
 const nf=()=>new Promise(r=>requestAnimationFrame(r));
 const ic=(n,s)=>'<svg viewBox="0 0 24 24" style="width:'+(s||18)+'px;height:'+(s||18)+'px"><use href="#i-'+n+'"/></svg>';
+const codesOn=()=>!!CFG.CODES_ENABLED;
+const giftById=id=>CFG.GIFTS.find(g=>g.id===id)||null;
+const giftDone=()=>!!S.gift;
 const DBG={unlocked:false,overlay:false,god:false,fps:0,fr:0,acc:0,err:null,errN:0,scan:0,loop:0};
 function derr(m,l){DBG.err={m:String(m).slice(0,170),l:l||''};DBG.errN++}
 window.addEventListener('error',e=>{derr((e.message||'Error')+' @ '+(e.filename?String(e.filename).split('/').pop():'inline')+':'+(e.lineno||'?'),'');console.error(e.error||e.message)});
@@ -751,10 +798,10 @@ const evRN=()=>CFG.UNITS.filter(u=>evReady(u.id)).length;
 const clearedN=()=>Object.keys(S.cleared).filter(k=>S.cleared[k]).length;
 let S=null,warned=false,recovered=false,flashT=null,vBump=false;
 function defSave(){const u={};CFG.UNITS.forEach(x=>u[x.id]={lv:1,unlocked:x.id<=3,evolved:false});
-return{v:2,name:'ขี้ก้างโนเนม',title:'rookie',titles:['rookie'],souls:200,units:u,deck:[1,2,3],cleared:{},seen:{},
+return{v:3,name:'ขี้ก้างโนเนม',title:'rookie',titles:['rookie','betatester'],souls:200,units:u,deck:[1,2,3],cleared:{},seen:{},
 quests:{date:today(),kills:0,spawns:0,wins:0,claimed:[false,false,false],bonus:false},tutDone:false,
 set:{muted:false,speed:1,art:'blend',auto:false},stats:{wins:0,kills:0,spawns:0,rolls:0,pity:0,sweeps:0},
-redeemed:{},bottleLv:1,fashNotify:false,lastVer:'',sweep:{date:today(),used:0},intro16:false}}
+redeemed:{},bottleLv:1,fashNotify:false,lastVer:'',sweep:{date:today(),used:0},intro16:false,gift:'',thanksSeen:false}}
 function valid(raw){const d=defSave();if(!raw||typeof raw!=='object')return d;try{
 if(typeof raw.name==='string'&&raw.name.trim())d.name=raw.name.trim().slice(0,16);
 if(typeof raw.souls==='number'&&isFinite(raw.souls))d.souls=clamp(Math.floor(raw.souls),0,9999999);
@@ -766,7 +813,7 @@ if(raw.cleared)for(let i=1;i<=20;i++)if(raw.cleared[i])d.cleared[i]=true;
 if(d.cleared[CFG.MYTH_STAGE]){d.units[8].unlocked=true;d.units[9].unlocked=true}
 if(d.cleared[CFG.OVER_STAGE]){d.units[10].unlocked=true;d.units[11].unlocked=true}
 if(raw.seen)[...Object.keys(CFG.ENEMIES),...Object.keys(CFG.BOSSES)].forEach(k=>{if(raw.seen[k])d.seen[k]=true});
-if(Array.isArray(raw.titles))d.titles=[...new Set(['rookie',...raw.titles.filter(t=>CFG.TITLES.some(x=>x.id===t))])];
+if(Array.isArray(raw.titles))d.titles=[...new Set(['rookie','betatester',...raw.titles.filter(t=>CFG.TITLES.some(x=>x.id===t))])];
 if(d.titles.includes(raw.title))d.title=raw.title;
 if(raw.quests&&raw.quests.date===today()){['kills','spawns','wins'].forEach(k=>d.quests[k]=clamp(Math.floor(Number(raw.quests[k])||0),0,9999));
 if(Array.isArray(raw.quests.claimed))d.quests.claimed=[0,1,2].map(i=>!!raw.quests.claimed[i]);d.quests.bonus=!!raw.quests.bonus}
@@ -778,6 +825,8 @@ d.bottleLv=clamp(Math.floor(Number(raw.bottleLv)||1),1,8);d.fashNotify=!!raw.fas
 if(typeof raw.lastVer==='string')d.lastVer=raw.lastVer.slice(0,16);
 if(raw.sweep&&raw.sweep.date===today())d.sweep.used=clamp(Math.floor(Number(raw.sweep.used)||0),0,CFG.SWEEP_DAY);
 d.intro16=!!raw.intro16||!!d.cleared[16];
+if(typeof raw.gift==='string'&&giftById(raw.gift))d.gift=raw.gift;
+d.thanksSeen=!!raw.thanksSeen;
 }catch(e){derr('valid: '+e.message,'save');return defSave()}return d}
 function load(){try{const r=localStorage.getItem(CFG.SAVE_KEY);S=r?valid(JSON.parse(r)):defSave()}catch(e){S=defSave();recovered=true;derr('load: '+e.message,'save')}}
 function flashSave(){const e=$('saveChip'),l=$('saveTxt');if(!e)return;e.classList.add('flash');l.textContent='บันทึกแล้ว ✓';
@@ -854,6 +903,7 @@ case'rumble':N({ft:'lowpass',f0:240,f1:110,dur:.95,g:.34});T({type:'sawtooth',f0
 case'gate':T({type:'sawtooth',f0:110,f1:430,dur:.6,g:.18});N({f0:800,f1:3200,dur:.62,g:.2});T({f0:150,f1:30,dur:.6,g:.5,at:.08});break;
 case'reveal':[523,784,1047,1319].forEach((f,i)=>T({type:'triangle',f0:f,dur:.42,g:.2,at:i*.05}));break;
 case'evolve':[392,523,659,784,1047,1319].forEach((f,i)=>T({type:'triangle',f0:f,dur:.5,g:.2,at:i*.08}));T({type:'sawtooth',f0:60,f1:220,dur:.9,g:.2});break;
+case'giftopen':[523,659,784,988,1319].forEach((f,i)=>T({type:'triangle',f0:f,dur:.5,g:.19,at:i*.09}));N({ft:'highpass',f0:5200,dur:.6,g:.07,at:.25});break;
 case'sweep':N({f0:2600,f1:600,dur:.34,g:.24,q:1.2});[784,1047,1319,1568].forEach((f,i)=>T({type:'triangle',f0:f,dur:.3,g:.2,at:.16+i*.06}));break;
 case'autoOn':[523,784,1047].forEach((f,i)=>T({type:'square',f0:f,dur:.12,g:.13,at:i*.05}));break;
 case'autoOff':[784,523].forEach((f,i)=>T({type:'square',f0:f,dur:.12,g:.11,at:i*.06}));break;
@@ -968,7 +1018,7 @@ for(let i=0;i<4;i++)rc.line(-26+i*17,30,-30+i*17,52,{...o,stroke:'#b9b2a4',strok
 ctx.restore();
 rc.curve([[cx-56,140],[cx-104,152],[cx-132,172]],{...o,strokeWidth:sw*.85,roughness:2.2,seed:seed+21});
 rc.circle(cx-136,176,20,{...o,fill:'#fdfaf2',fillStyle:'solid'});
-if(pose==='atk1'){rc.arc(cx+60,140,240,240,-.9,.9,false,{...o,stroke:'#b9b2a4',strokeWidth:5,roughness:2.8,seed:seed+40})}
+if(pose==='atk1')rc.arc(cx+60,140,240,240,-.9,.9,false,{...o,stroke:'#b9b2a4',strokeWidth:5,roughness:2.8,seed:seed+40});
 ctx.restore()}
 function fighter(rc,ctx,opt,pose,seed){const look=opt.look||{};
 if(look.base==='void'){drawVoid(rc,ctx,opt,pose,seed);return}
@@ -1244,8 +1294,10 @@ setTimeout(()=>{show(id);setTimeout(()=>{$('wipe').classList.remove('cover');wip
 function addSouls(n){S.souls=clamp(S.souls+n,0,9999999);save()}
 function qProg(id,n){qReset();S.quests[id]=(S.quests[id]||0)+n;save();badges()}
 function qClaim(){qReset();const q=S.quests;return CFG.QUESTS.some((d,i)=>q[d.id]>=d.goal&&!q.claimed[i])||(CFG.QUESTS.every((d,i)=>q.claimed[i])&&!q.bonus)}
-const rdAvail=()=>REDEEM_CODES.some(c=>!S.redeemed[String(c.code).toUpperCase()]);
-function badges(){$('qBadge').classList.toggle('hidden',!qClaim());$('rdBadge').classList.toggle('hidden',!rdAvail());$('evBadge').classList.toggle('hidden',evRN()===0)}
+const rdAvail=()=>codesOn()&&REDEEM_CODES.some(c=>!S.redeemed[String(c.code).toUpperCase()]);
+function badges(){$('qBadge').classList.toggle('hidden',!qClaim());$('rdBadge').classList.toggle('hidden',!rdAvail());
+$('evBadge').classList.toggle('hidden',evRN()===0);$('btnRedeem').classList.toggle('hidden',!codesOn());
+$('gfBadge').classList.toggle('hidden',giftDone())}
 function titles(){CFG.TITLES.forEach(t=>{if(!S.titles.includes(t.id)&&t.check(S)){S.titles.push(t.id);save();toast('ปลดล็อกฉายาใหม่: “'+t.name+'”!','success');AU.play('unlock')}})}
 const upCost=id=>CFG.UPSOUL(S.units[id].lv);
 function upUnit(id){const u=S.units[id];if(!u||!u.unlocked||u.lv>=CFG.MAXLV)return;const c=upCost(id);
@@ -1275,7 +1327,7 @@ if(u&&!S.units[u.id].unlocked){S.units[u.id].unlocked=true;m='ปลดล็อ
 else{const f=d.fallbackSouls||0;addSouls(f);m='มี “'+(u?u.name:'ยูนิตนี้')+'” แล้ว → รับ '+fmt(f)+' แต้มแทน'}}
 else{addSouls(d.amount||0);m='+'+fmt(d.amount||0)+' แต้มวิญญาณ'}
 S.redeemed[norm(d.code)]=Date.now();save();titles();badges();return m}
-function openRedeem(){const used=Object.keys(S.redeemed||{});
+function openRedeem(){if(!codesOn())return;const used=Object.keys(S.redeemed||{});
 const uh=used.length?used.map(k=>'<span class="uchip">'+esc(k)+'</span>').join(''):'<span class="muted">ยังไม่ได้ใช้โค้ดไหน</span>';
 modal('<h3>'+ic('gift',22)+' แลกโค้ดของขวัญ</h3><p class="rhint">ไม่สนตัวพิมพ์เล็ก-ใหญ่ • ใช้ได้ 1 ครั้งต่อเซฟ</p>'+
 '<div class="rrow"><input id="codeIn" class="ninput rinput" maxlength="24" placeholder="พิมพ์โค้ดที่นี่" autocomplete="off"><button id="codeGo" class="btn btn-red">'+ic('gift',18)+' แลกเลย</button></div><div id="codeMsg"></div>'+
@@ -1291,6 +1343,63 @@ const rw=grantCode(d);inp.classList.remove('bad');
 msg.innerHTML='<div class="crew"><div class="rt">แลกสำเร็จ! 🎉</div><div class="rb">'+esc(rw)+'</div><div style="margin-top:6px;font-size:.76rem;font-weight:700;color:#2c6b38">โค้ด: '+esc(k)+'</div></div>';
 inp.value='';AU.play('redeem');toast('แลกโค้ด '+k+' สำเร็จ!','success');upd();reScreen();requestAnimationFrame(()=>rf(p))};
 p.querySelector('#codeGo').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});setTimeout(()=>inp.focus(),120)}})}
+/* ===== จดหมายขอบคุณผู้ร่วมเทสเบต้า ===== */
+function thanksHTML(){return '<div class="letter"><div class="heart">🖤</div>'+
+'<h4>ขอบคุณจริง ๆ นะ</h4>'+
+'<p>เกมนี้ยังเป็น <b>เวอร์ชันเบต้า</b> — ยังมีบั๊ก ยังมีด่านที่ยังไม่สมดุล และยังมีอีกหลายอย่างที่ทีมอยากทำให้ดีกว่านี้ แต่ที่มันมีวันนี้ได้ เพราะพวกนายเข้ามาเล่นจริง ๆ กดจริง ๆ แพ้จริง ๆ แล้วบอกกลับมาว่าตรงไหนมันพัง</p>'+
+'<p>ทุกรอบที่นายลองใหม่ ทุกรอบที่นายเจอจอค้างแล้วไม่ปิดเกมหนี ทุกครั้งที่นายบอกว่า “ตรงนี้มันไม่แฟร์” — มันคือข้อมูลที่หาซื้อไม่ได้จริง ๆ ทีมเล็ก ๆ ทีมนี้จำทุกคนที่เข้ามาช่วยเทสไว้</p>'+
+'<p><b>ขอบคุณที่ใจเย็นกับเกมที่ยังไม่เสร็จ</b> และขอบคุณที่บอกว่าอยากให้มันไปทางไหน ของขวัญชิ้นเล็ก ๆ ในกล่องนี้เป็นคำขอบคุณจากทีม เลือกได้ตามสไตล์การเล่นของนายเลย</p>'+
+'<div class="sign">— ทีมพัฒนา VR Disconnect</div></div>'+
+'<div class="devNote">'+ic('hammer',22)+'<div><b>เวอร์ชันจริงกำลังอยู่ในช่วงพัฒนา</b><br>ทุกอย่างที่เรียนรู้จากเบต้านี้จะติดไปด้วย — ด่าน ศัตรู ความสมดุล และระบบใหม่ ๆ ที่ยังไม่ได้เปิดเผย</div></div>'}
+function openThanks(){AU.play('click');
+modal('<h3>'+ic('quest',22)+' ถึงผู้ร่วมเทสเบต้าทุกคน</h3><div class="mb">'+thanksHTML()+
+'<div class="ovb"><button class="btn btn-gold" data-gift>'+ic('gift',18)+(giftDone()?'ดูของขวัญที่เลือกไว้':'เลือกของขวัญขอบคุณ')+'</button>'+
+'<button class="btn" data-close>ไว้ทีหลัง / ปิด</button></div></div>',
+{onMount:(p,close)=>{p.querySelector('[data-gift]').addEventListener('click',()=>{close();openGift()});
+p.querySelector('[data-close]').addEventListener('click',()=>{AU.play('click');close()})}})}
+/* ===== ระบบเลือกของขวัญ (เลือก 1 จาก 4 ครั้งเดียว) ===== */
+function giftCardHTML(g,claimed){
+const sel=claimed===g.id,dim=claimed&&!sel;
+return '<div class="gCard'+(sel?' sel':'')+(dim?' dim':'')+'">'+(sel?'<span class="gPick">เลือกไว้แล้ว ✓</span>':'')+
+'<div class="gTop"><div class="gIcon" style="color:'+g.accent+'">'+ic(g.icon,23)+'</div>'+
+'<div><div class="gName">'+esc(g.name)+'</div><span class="gTag" style="background:'+g.accent+';color:#171512">'+esc(g.tag)+'</span></div></div>'+
+'<div class="gDesc">'+esc(g.desc)+'</div><ul class="gList">'+g.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
+(claimed?'<button class="btn btn-sm" disabled>'+(sel?'รับไปแล้ว ✓':'ไม่ได้เลือก')+'</button>'
+:'<button class="btn btn-sm btn-gold" data-pick="'+g.id+'">'+ic('gift',14)+' เลือกของขวัญนี้</button>')+'</div>'}
+function openGift(){
+const claimed=S.gift;
+const head=claimed
+?'<div class="crew" style="margin:0 0 10px"><div class="rt">รับของขวัญแล้ว 🎁</div><div class="rb">นายเลือก “'+esc(giftById(claimed).name)+'” — ของเข้าทีมเรียบร้อยแล้ว ขอบคุณที่ช่วยเทสนะ!</div></div>'
+:'<p class="rhint" style="margin-bottom:10px">ของขวัญขอบคุณผู้ร่วมเทสเบต้า • <b style="color:var(--rd2)">เลือกได้ 1 กล่อง ครั้งเดียวต่อเซฟ</b> — เลือกไม่ผิด ทุกกล่องออกแบบมาให้ใช้ได้จริงทั้งเกม</p>';
+const m=modal('<h3>'+ic('gift',22)+' เลือกของขวัญขอบคุณ</h3>'+head+
+'<div class="gGrid">'+CFG.GIFTS.map(g=>giftCardHTML(g,claimed)).join('')+'</div>'+
+'<div class="devNote" style="margin-top:12px">'+ic('hammer',22)+'<div><b>เวอร์ชันจริงกำลังพัฒนาอยู่</b><br>ของขวัญนี้เป็นของขอบคุณช่วงเบต้า ไม่ใช่ระบบแจกถาวรในเกมเต็ม</div></div>'+
+'<div class="ovb"><button class="btn" data-close>ปิด</button></div>',
+{onMount:(p,close)=>{
+p.querySelector('[data-close]').addEventListener('click',()=>{AU.play('click');close()});
+p.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+const g=giftById(b.dataset.pick);if(!g||giftDone())return;AU.play('click');
+modal('<h3>ยืนยันเลือกกล่องนี้?</h3><div class="bdet"><div class="gIcon" style="width:64px;height:64px;color:'+g.accent+'">'+ic(g.icon,32)+'</div>'+
+'<div style="font-weight:800;font-size:1.1rem">'+esc(g.name)+'</div><ul class="gList" style="text-align:left">'+g.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
+'<div class="chip c-red">เลือกได้ครั้งเดียว เปลี่ยนทีหลังไม่ได้</div></div>'+
+'<div class="ovb"><button class="btn btn-gold" data-yes>'+ic('gift',18)+' ยืนยัน รับของขวัญนี้</button><button class="btn" data-no>กลับไปดูกล่องอื่น</button></div>',
+{onMount:(p2,c2)=>{p2.querySelector('[data-no]').addEventListener('click',()=>{AU.play('click');c2()});
+p2.querySelector('[data-yes]').addEventListener('click',()=>{c2();close();claimGift(g.id)})}})}))}})}
+function claimGift(id){
+const g=giftById(id);if(!g||giftDone())return;
+S.gift=id;
+if(g.souls)addSouls(g.souls);
+if(g.units)g.units.forEach(i=>{if(S.units[i])S.units[i].unlocked=true});
+if(g.bottle)S.bottleLv=clamp(S.bottleLv+g.bottle,1,8);
+save();titles();badges();reScreen();AU.play('giftopen');
+modal('<h3>🎁 Received! ขอบคุณอีกครั้งนะ</h3><div class="bdet">'+
+'<div class="gIcon" style="width:70px;height:70px;color:'+g.accent+'">'+ic(g.icon,36)+'</div>'+
+'<div style="font-weight:800;font-size:1.15rem;color:var(--rd2)">'+esc(g.name)+'</div>'+
+'<ul class="gList" style="text-align:left">'+g.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+
+'<div class="bdd">ของทั้งหมดเข้าเซฟให้แล้ว — ยูนิตใหม่ใส่ทีมได้ที่หน้า “จัดทีม 5 ช่อง” ส่วนขวดหมึกที่อัปแล้วจะมีผลทุกด่านทันที</div>'+
+'<div class="chip c-gold">ฉายา “ผู้ร่วมบุกเบิกเบต้า” บันทึกไว้ให้แล้ว</div></div>'+
+'<div class="ovb"><button class="btn btn-red" data-ok>ลุยต่อ!</button></div>',
+{onMount:(p,close)=>{p.querySelector('[data-ok]').addEventListener('click',()=>{AU.play('click');close()})}})}
 function sweepPop(v,left){const el=$('swpop');$('spVal').textContent='+'+fmt(v)+' แต้มวิญญาณ';
 $('spSub').textContent='สิทธิ์คงเหลือ '+left+'/'+CFG.SWEEP_DAY+(left===0?' • พรุ่งนี้รีเซ็ตใหม่':'');
 el.classList.remove('hidden');const c=el.querySelector('.spc');c.style.animation='none';void c.offsetWidth;c.style.animation='';
@@ -1298,7 +1407,6 @@ clearTimeout(swT);swT=setTimeout(()=>el.classList.add('hidden'),1750)}
 function doSweep(n){swReset();if(!S.cleared[n]){toast('ต้องผ่านด่านนี้ก่อน!','warn');AU.play('error');return}
 const left=swLeft();if(left<=0){toast('สิทธิ์กวาดล้างหมดวันนี้! รีเซ็ตเที่ยงคืน','warn');AU.play('error');return}
 const v=CFG.SOULS.win(n);S.sweep.used=clamp((S.sweep.used||0)+1,0,CFG.SWEEP_DAY);S.stats.sweeps++;addSouls(v);titles();save();AU.play('sweep');sweepPop(v,swLeft());rStages();badges()}
-/* ===== CUTSCENE ด่าน 16 ===== */
 function playCutscene(onDone){
 const el=$('cut'),canvas=$('cutCv'),ctx=canvas.getContext('2d');
 el.classList.remove('hidden','out');$('cutQ').classList.remove('pop');$('cutSub').classList.remove('pop');$('cutGo').classList.remove('pop');
@@ -1317,7 +1425,7 @@ const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
 once('q',1.0,()=>{$('cutQ').classList.add('pop');AU.play('rift')});
 once('s',1.7,()=>$('cutSub').classList.add('pop'));
 once('g',2.1,()=>{$('cutGo').classList.add('pop');AU.play('reveal')});
-const fade=clamp(t/.7,0,1),cxp=W/2,cyp=H*.44;
+const cxp=W/2,cyp=H*.44;
 ctx.fillStyle='#f4f0e6';ctx.fillRect(0,0,W,H);
 ctx.save();ctx.globalAlpha=.1;ctx.fillStyle='#171512';
 for(let y=0;y<H;y+=6)for(let x=(y/6%2)*3;x<W;x+=6){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill()}ctx.restore();
@@ -1365,8 +1473,7 @@ setTimeout(()=>{el.classList.add('hidden');el.classList.remove('out');cutEng=nul
 raf=requestAnimationFrame(frameFn);
 const go=()=>finish();
 $('cutGo').onclick=go;$('cutSkip').onclick=go;
-cutEng={destroy(){done=true;cancelAnimationFrame(raf);window.removeEventListener('resize',onResize);el.classList.add('hidden');el.classList.remove('out')}};
-}
+cutEng={destroy(){done=true;cancelAnimationFrame(raf);window.removeEventListener('resize',onResize);el.classList.add('hidden');el.classList.remove('out')}}}
 function enterStage(n){
 if(n===CFG.CUT_STAGE&&!S.cleared[n]&&!S.intro16){
 S.intro16=true;save();AU.ensure();AU.stopMusic();
@@ -1496,6 +1603,8 @@ eng=runCine(c,ed,'evo',fin,b);const sk=m.p.querySelector('#evoSkip');if(sk)sk.ad
 function rMenu(){$('mName').textContent=S.name;$('mTitle').textContent=T(S.title).name;$('mSouls').textContent=fmt(S.souls);
 $('mBot').textContent='Lv.'+S.bottleLv;$('mProg').textContent=clearedN()+'/20';
 $('verChip').textContent='v'+APP_VERSION;
+const gd=giftDone();$('btnGift').classList.toggle('claimed',gd);
+$('giftTxt').textContent=gd?('ของขวัญเบต้า: '+giftById(S.gift).name+' ✓'):'เลือกของขวัญขอบคุณผู้ร่วมเทส';
 const av=$('mAv');av.innerHTML='';const fe=S.deck.find(i=>S.units[i].evolved);av.appendChild(port(fe?AD(fe).key:'shield',58));
 const mt=$('mTeam');mt.innerHTML='';S.deck.forEach(i=>mt.appendChild(port(AD(i).key,32)));
 document.querySelectorAll('#aseg .btn').forEach(b=>b.classList.toggle('on',b.dataset.art===S.set.art));badges();
@@ -1541,7 +1650,7 @@ else if(u.mythical)c.insertAdjacentHTML('beforeend','<span class="mtag">MYTHIC</
 c.appendChild(port(d.key,72,!un));
 c.insertAdjacentHTML('beforeend','<div class="un">'+(un?esc(d.name):'???')+'</div><div class="rar">'+'★'.repeat(d.rarity)+'</div>'+
 '<div class="um">'+(un?('Lv.'+st.lv+' • หมึก '+d.cost):(u.overlord?'กาชา หรือผ่านด่าน 18':(u.mythical?'กาชา หรือผ่านด่าน 12':'สุ่มกาชาเพื่อปลดล็อก')))+'</div><div class="ur">'+(un?esc(d.role):'ยังไม่ปลดล็อก')+'</div>');
-c.addEventListener('click',()=>{if(!un){toast('ต้องสุ่มกาชา หรือผ่านด่าน '+u.overlord?'18':'12','warn');AU.play('error');return}
+c.addEventListener('click',()=>{if(!un){toast('ต้องสุ่มกาชา หรือผ่านด่าน '+(u.overlord?18:12)+' เพื่อปลดล็อก','warn');AU.play('error');return}
 const ix=S.deck.indexOf(u.id);if(ix>=0){S.deck.splice(ix,1);AU.play('click')}
 else if(S.deck.length>=5){toast('ทีมเต็ม 5 ช่องแล้ว!','warn');AU.play('error');return}else{S.deck.push(u.id);AU.play('spawn')}
 save();rDeck()});g.appendChild(c)});
@@ -1672,7 +1781,8 @@ h+='<div class="qr"><div class="qt"><span>'+esc(d.name)+'</span><span class="chi
 const all=CFG.QUESTS.every((d,i)=>q.claimed[i]);
 h+='<div class="qr qbonus"><div class="qt"><b>โบนัสใหญ่! ครบ 3 ภารกิจ</b><span class="chip c-red" style="font-size:.76rem">'+ic('soul',12)+' +'+CFG.QBONUS+'</span></div>'+
 (q.bonus?'<span class="chip c-teal" style="font-size:.74rem;align-self:flex-start">รับแล้ว ✓</span>':'<button class="btn btn-red btn-sm" data-bonus '+(all?'':'disabled')+' style="align-self:flex-start">'+(all?'รับโบนัสใหญ่!':'ทำให้ครบก่อน')+'</button>')+'</div>';
-h+='<div class="qr"><div class="qt"><span>'+ic('broom',15)+' สิทธิ์กวาดล้างวันนี้</span><span class="chip c-teal" style="font-size:.74rem">'+swLeft()+'/'+CFG.SWEEP_DAY+'</span></div></div></div>';
+h+='<div class="qr"><div class="qt"><span>'+ic('broom',15)+' สิทธิ์กวาดล้างวันนี้</span><span class="chip c-teal" style="font-size:.74rem">'+swLeft()+'/'+CFG.SWEEP_DAY+'</span></div></div>';
+h+='<div class="qr"><div class="qt"><span>'+ic('gift',15)+' ของขวัญขอบคุณเบต้า</span><span class="chip '+(giftDone()?'c-teal':'c-gold')+'" style="font-size:.74rem">'+(giftDone()?'รับแล้ว ✓':'ยังไม่ได้เลือก')+'</span></div></div></div>';
 modal(h,{onMount:(p,close)=>{
 p.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.cl,d=CFG.QUESTS[i];
 if(S.quests[d.id]>=d.goal&&!S.quests.claimed[i]){S.quests.claimed[i]=true;addSouls(d.rw);AU.play('coin');toast('+'+d.rw+' แต้มวิญญาณ!','success');close();openQuest();badges()}}));
@@ -1682,7 +1792,7 @@ function openProfile(){let h='<h3>โปรไฟล์ &amp; ฉายา</h3><
 '<div class="sb"><div class="sl">🗺️ ด่านที่ผ่าน</div><div class="sv">'+clearedN()+'/20</div></div>'+
 '<div class="sb"><div class="sl">⚡ ร่างหมึกคลั่ง</div><div class="sv">'+evN()+'/11</div></div>'+
 '<div class="sb"><div class="sl">🏆 ชนะสะสม</div><div class="sv">'+S.stats.wins+'</div></div>'+
-'<div class="sb"><div class="sl">🧹 กวาดล้าง</div><div class="sv">'+S.stats.sweeps+'</div></div></div>'+
+'<div class="sb"><div class="sl">🎁 ของขวัญเบต้า</div><div class="sv">'+(giftDone()?'รับแล้ว':'ยังไม่รับ')+'</div></div></div>'+
 '<div style="display:flex;gap:8px"><input id="nameIn" class="ninput" maxlength="16" value="'+esc(S.name)+'"><button id="dice" class="btn iconBtn">'+ic('dice')+'</button></div>'+
 '<button id="saveName" class="btn btn-red btn-sm" style="align-self:center">บันทึกชื่อ</button><h3 style="font-size:1.05rem;margin-top:6px">ฉายาที่ปลดล็อก</h3>';
 CFG.TITLES.forEach(t=>{const un=S.titles.includes(t.id),cur=S.title===t.id;
@@ -1694,17 +1804,16 @@ p.querySelector('#dice').addEventListener('click',()=>{p.querySelector('#nameIn'
 p.querySelector('#saveName').addEventListener('click',()=>{const v=p.querySelector('#nameIn').value.trim().slice(0,16);
 if(!v){toast('ชื่อว่างไม่ได้!','warn');return}S.name=v;save();AU.play('upgrade');toast('บันทึกชื่อ “'+v+'” แล้ว!','success');rMenu()});
 p.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{S.title=b.dataset.t;save();AU.play('unlock');toast('สวมฉายา “'+T(S.title).name+'”','success');close();rMenu()}))}})}
-function openPatch(isUp){modal('<h3>'+(isUp?('🎉 อัปเดตเป็น v'+APP_VERSION+'!'):('Patch Notes — v'+APP_VERSION))+'</h3><ul class="plist">'+
-'<li><b>ลบหอคอยวิญญาณออกทั้งหมด:</b> เอาปุ่มเมนูหอคอย ร้านแต้มหอคอย และระบบ Endless ออกหมด หน้าเมนูหลักสะอาดตา โฟกัสที่ <b>ด่าน 1–20</b> และ <b>ท้าดวลเพื่อน</b></li>'+
-'<li><b>ด่าน 16–20 บทมิติรอยแยกหมึก:</b> ศัตรูใหม่ “ผีขี้ก้างมิติมืด” วาร์ปข้ามแนวหน้าไปเก็บตัวยิงไกล และ “อสูรหมึกกลายพันธุ์” สองหัว คอมโบ 2 จังหวะ + พ่นพิษกัดเลือดต่อเนื่อง</li>'+
-'<li><b>บอสใหม่ 5 ตัว:</b> ผู้พิทักษ์รอยแยกมิติ (16) • กองทัพอสูรหมึกคลั่ง 3 ตัว (17) • จอมบงการแห่งเงามืดเรียกผีวาร์ป (18) • เทพเจ้าแห่งความตายเกี่ยววิญญาณยูนิตเลือดน้อย (19) • <b>พระเจ้าผู้ลบกระดาษ (20)</b> ยางลบยักษ์ขาว-ดำ ลบยูนิตเลือดต่ำกว่า 35% ทิ้งทันที + คลื่นกระแทกสั่นทั้งจอ</li>'+
-'<li><b>คัทซีนด่าน 16 ครั้งแรก:</b> จอมืดลง สปีดไลน์ หมึกกระเซ็น เงาปริศนาลอยกลางออร่าทอง-แดง พร้อมข้อความ “เขาเป็นใครกัน...?” แล้วกดเข้าสู่การต่อสู้ — Xemแล้วไม่ขึ้นอีก (บันทึกในเซฟ)</li>'+
-'<li><b>ยูนิตระดับ超越 2 ตัว:</b> “นักเดินทางข้ามมิติ” วาร์ปฟันบอสแนวหลัง ทะลุเกราะ 100% และ “จอมราชันย์ผู้เขียนชะตา” ปากกาคอแร่งยักษ์ เสกโล่กระดาษฟรีทุก 10 วิ + ลำแสงกวาดเลน — ปลดล็อกจากกาชาหรือผ่านด่าน 18</li>'+
-'<li>จัดทีม สมุดภาพ และแผงแอดมิน (v1234) รองรับ <b>ด่าน 1–20 และยูนิต 1–11</b> ครบถ้วน</li>'+
-'<li>โค้ดใหม่: <b>RIFTWALKER</b> • <b>AUTHORPEN</b> • <b>ERASER</b> (1,200 แต้ม)</li>'+
-'</ul><p style="text-align:center;margin-top:12px;font-weight:800;font-style:italic;color:var(--rd)">— VR Disconnect</p>',
-{onMount:p=>{if(isUp)p.querySelector('h3').style.color='var(--rd)'}})}
-function openReset(){modal('<h3 style="color:var(--rd)">⚠ รีเซ็ตเซฟ?</h3><p style="text-align:center;font-weight:500">ทุกอย่าง — ด่าน 1-20 ยูนิต 1-11 ร่างหมึกคลั่ง ฉายา แต้มวิญญาณ โค้ดที่แลกแล้ว คัทซีนที่Xemแล้ว — จะหายหมดกู้ไม่ได้!</p><div class="ovb"><button class="btn" data-no>ยกเลิก</button><button class="btn btn-danger" data-y>ดำเนินการต่อ…</button></div>',
+function openPatch(){modal('<h3>อัปเดต v'+APP_VERSION+' — มีอะไรใหม่</h3><ul class="plist">'+
+'<li><b>ระบบเลือกของขวัญขอบคุณผู้ร่วมเทส:</b> เลือกได้ <b>1 กล่อง จาก 4 แบบ</b> ครั้งเดียวต่อเซฟ — ถุงหมึกวิญญาณ 2,500 แต้ม / ชุดเกราะแนวหน้า (ปลดล็อกยูนิต 4+5) / คัมภีร์พู่กันสวรรค์ (ปลดล็อกยูนิต 8) / เครื่องยนต์หมึก (ขวดหมึก +3 เลเวล) ทุกกล่องออกแบบให้ใช้ได้จริงทั้งเกม</li>'+
+'<li><b>ยืนยันก่อนรับ + บันทึกสถานะถาวร:</b> มีหน้าต่างยืนยันกันกดพลาด และของที่เลือกจะจำไว้ในเซฟ เปิดเกมใหม่ไม่หาย เลือกซ้ำไม่ได้</li>'+
+'<li><b>จดหมายถึงผู้ร่วมเทสเบต้า:</b> ข้อความขอบคุณจากทีมพัฒนา อ่านได้ทุกเมื่อจากปุ่ม “จดหมายถึงผู้ร่วมเทส” บนเมนูหลัก</li>'+
+'<li><b>ป้าย BETA + สถานะการพัฒนา:</b> ระบุชัดว่านี่คือเวอร์ชันทดสอบ และ<b>เวอร์ชันจริงกำลังอยู่ในช่วงพัฒนา</b> ทั้งบนเมนูหลักและในหน้าต่างของขวัญ</li>'+
+'<li><b>ฉายาใหม่ “ผู้ร่วมบุกเบิกเบต้า”:</b> มอบให้ทุกคนที่เข้าเล่นในช่วงเบต้าอัตโนมัติ</li>'+
+'<li>เมนูหลักจัดใหม่ เข้าถึงของขวัญ/จดหมาย/อัปเดตได้ในการกดเดียว • ระบบแลกโค้ดยังปิดไว้ตามเดิม</li>'+
+'<li>แก้บัคเล็กน้อยและปรับความเสถียรของการแสดงผลบนมือถือ</li>'+
+'</ul><p style="text-align:center;margin-top:12px;font-weight:800;font-style:italic;color:var(--rd)">— VR Disconnect</p>')}
+function openReset(){modal('<h3 style="color:var(--rd)">⚠ รีเซ็ตเซฟ?</h3><p style="text-align:center;font-weight:500">ทุกอย่าง — ด่าน 1-20 ยูนิต 1-11 ร่างหมึกคลั่ง ฉายา แต้มวิญญาณ <b>ของขวัญที่เลือกไว้</b> คัทซีนที่Xemแล้ว — จะหายหมดกู้ไม่ได้!</p><div class="ovb"><button class="btn" data-no>ยกเลิก</button><button class="btn btn-danger" data-y>ดำเนินการต่อ…</button></div>',
 {onMount:(p,close)=>{p.querySelector('[data-no]').addEventListener('click',()=>{AU.play('click');close()});
 p.querySelector('[data-y]').addEventListener('click',()=>{close();AU.play('error');
 modal('<h3 style="color:var(--rd)">ยืนยัน lần 2/2</h3><p style="text-align:center;font-weight:500">กดแล้วลบทิ้งทั้งหมดทันที แน่ใจนะ?</p><div class="ovb"><button class="btn" data-n2>ยกเลิก</button><button class="btn btn-danger" data-y2>ลบทั้งหมด</button></div>',
@@ -1740,7 +1849,6 @@ if(x.e)d.insertAdjacentHTML('beforeend','<span class="de2">ร่าง 2</span>
 d.insertAdjacentHTML('beforeend','<span>'+esc(u.name)+'</span><b>Lv.'+x.lv+'</b>');t.appendChild(d)});
 p.querySelector('[data-ok]').addEventListener('click',()=>{close();cleanURL();startBattle({duel:f})});
 p.querySelector('[data-no]').addEventListener('click',()=>{AU.play('click');close();cleanURL();toast('ปฏิเสธคำท้าแล้ว','warn')});requestAnimationFrame(()=>rf(p))}});AU.play('siren')}
-/* ================= BATTLE ================= */
 const inc=l=>CFG.ECON.income(l),wcap=l=>CFG.ECON.wallet(l),ucost=l=>CFG.ECON.up(l);
 function mkUnit(side,def,lv,x){const m=1+CFG.LVM*(lv-1);
 return{side,def,lv,x,y:rand(-14,14),hp:def.hp*m,maxHp:def.hp*m,atk:def.atk*m,speed:def.speed,range:def.range,period:def.period,scale:def.scale||1,
@@ -1869,7 +1977,7 @@ if(u.def.suicide){u.hitPlan=[{at:.5,boom:true,done:false}];u.atkDur=.62}
 else if(u.def.rain){u.hitPlan=[{at:.25,rain:true,done:false}]}
 else if(u.def.beam){u.hitPlan=[{at:.18,beam:true,done:false}]}
 else if(u.def.proj){u.hitPlan=[{at:.14,proj:true,done:false}]}
-else if(u.def.combo){const n=u.def.combo;u.hitPlan=[];for(let i=0;i<n;i++)u.hitPlan.push({at:.08+i*.17,done:false,poison:i===n-1});u.atkDur=.08+(n-1)*.17+.16}
+else if(u.def.combo){const n=u.def.combo;u.hitPlan=[];for(let i=0;i<n;i++)u.hitPlan.push({at:.08+i*.17,done:false});u.atkDur=.08+(n-1)*.17+.16}
 else if(u.def.aoe){u.hitPlan=[{at:.2,aoe:true,done:false}]}
 else u.hitPlan=[{at:.12,done:false}]}
 const uTop=u=>Math.min(430,(SPR[u.key]?SPR[u.key].lh:200)*u.scale*CFG.W.k+30);
@@ -1952,7 +2060,7 @@ const gift=(stageN,ids,label)=>{if(!was||B.stageN!==stageN)return;const got=[];
 ids.forEach(i=>{if(!S.units[i].unlocked){S.units[i].unlocked=true;got.push(U(i).name)}});
 if(!got.length)return;save();AU.play('unlock');
 setTimeout(()=>modal('<h3>⚡ '+label+'</h3><div class="bdet"><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap" data-pp></div>'+
-'<div class="bdd">'+got.map(esc).join(' + ')+' เข้าร่วมกองทัพคุณฟรี ๆ พร้อมใช้ทั้งในด่านปกติและท้าดวล</div>'+
+'<div class="bdd">'+got.map(esc).join(' + ')+' เข้าร่วมกองทัพคุณพร้อมใช้ทั้งในด่านปกติและท้าดวล</div>'+
 '<div class="chip c-gold">ใส่เข้าทีมได้ที่หน้า “จัดทีม 5 ช่อง”</div></div><div class="ovb"><button class="btn btn-red" data-ok>เยี่ยม!</button></div>',
 {onMount:(m,cl)=>{const pp=m.p.querySelector('[data-pp]');ids.forEach(i=>pp.appendChild(port(U(i).key,86)));
 m.p.querySelector('[data-ok]').addEventListener('click',()=>{AU.play('click');cl();reScreen()})}}),900)};
@@ -2306,7 +2414,8 @@ b.innerHTML='<div class="ast"><span class="'+(DBG.overlay?'on':'')+'">Overlay '+
 '<button class="btn btn-sm btn-blue" data-a="ink" '+(inB?'':'disabled')+'>'+ic('drop',15)+' เสกหยดหมึกเต็มในฉาก</button>'+
 '<button class="btn btn-sm btn-teal" data-a="unlock">'+ic('shield',15)+' ปลดล็อกด่าน 1-20 & ยูนิต 1-11</button>'+
 '<button class="btn btn-sm btn-gold" data-a="lv">'+ic('evo',15)+' อัปเลเวลยูนิตทุกตัว +5</button>'+
-'<button class="btn btn-sm btn-violet" data-a="cut">'+ic('rift',15)+' รีเซ็ตคัทซีนด่าน 16 (Xemใหม่)</button>'+
+'<button class="btn btn-sm btn-gold" data-a="gift">'+ic('gift',15)+' รีเซ็ตของขวัญเบต้า (เลือกใหม่)</button>'+
+'<button class="btn btn-sm btn-violet" data-a="cut">'+ic('rift',15)+' รีเซ็ตคัทซีนด่าน 16</button>'+
 '<button class="btn btn-sm '+(DBG.god?'btn-green':'btn-ink')+'" data-a="god">'+ic('shield',15)+' โหมดอมตะ: '+(DBG.god?'ปิด':'เปิด')+'</button>'+
 '<button class="btn btn-sm btn-red" data-a="win" '+(inB?'':'disabled')+'>'+ic('play',15)+' ชนะด่านทันที</button>'+
 '<button class="btn btn-sm btn-red" data-a="boss" '+(inB?'':'disabled')+'>'+ic('skull',15)+' เสกบอสประจำด่านทันที</button>'+
@@ -2322,7 +2431,8 @@ case'ink':if(!inB){toast('ต้องอยู่ในฉากต่อสู
 case'unlock':for(let i=1;i<=20;i++)S.cleared[i]=true;CFG.UNITS.forEach(u=>S.units[u.id].unlocked=true);
 save();titles();badges();reScreen();AU.play('unlock');toast('ปลดล็อกด่าน 1-20 และยูนิตทั้ง 11 ตัวแล้ว','success');break;
 case'lv':CFG.UNITS.forEach(u=>{const s=S.units[u.id];s.lv=clamp(s.lv+5,1,CFG.MAXLV)});save();titles();badges();reScreen();AU.play('upgrade');toast('อัปเลเวลยูนิตทุกตัว +5 แล้ว','success');break;
-case'cut':S.intro16=false;S.cleared[16]=false;save();reScreen();AU.play('rift');toast('รีเซ็ตคัทซีนด่าน 16 — กดเข้าด่าน 16 เพื่อXemใหม่','success');break;
+case'gift':S.gift='';S.thanksSeen=false;save();badges();reScreen();AU.play('giftopen');toast('รีเซ็ตของขวัญเบต้า — เลือกใหม่ได้เลย','success');break;
+case'cut':S.intro16=false;S.cleared[16]=false;save();reScreen();AU.play('rift');toast('รีเซ็ตคัทซีนด่าน 16 แล้ว','success');break;
 case'god':DBG.god=!DBG.god;if(DBG.god&&inB){B.pHp=B.pMax;B.charge=100}AU.play('debug');toast(DBG.god?'โหมดอมตะ เปิด — ฐานไม่ลดเลือด + ปืนใหญ่เต็มตลอด':'ปิดโหมดอมตะ',DBG.god?'success':'info');break;
 case'win':if(!inB){toast('ต้องอยู่ในฉากต่อสู้','warn');break}if(B.ended){toast('ฉากนี้จบแล้ว','warn');break}
 B.eHp=0;endBattle(true);toast('ชนะทันที — เปิดหน้าต่างรับรางวัล','success');break;
@@ -2373,15 +2483,16 @@ document.querySelectorAll('#aseg .btn').forEach(b=>b.addEventListener('click',()
 $('autoBtn').addEventListener('click',toggleAuto);$('speedBtn').addEventListener('click',toggleSpd);
 $('pauseBtn').addEventListener('click',()=>pause());
 $('btnPlay').addEventListener('click',()=>nav('stages'));
+$('btnGift').addEventListener('click',()=>{AU.play('click');openGift()});
+$('btnThanks').addEventListener('click',openThanks);
 $('btnRedeem').addEventListener('click',()=>{AU.play('click');openRedeem()});
-$('btnFash').addEventListener('click',()=>{campTab='fa';nav('camp')});
 $('btnDeck').addEventListener('click',()=>nav('deck'));
 $('btnCamp').addEventListener('click',()=>{campTab='up';nav('camp')});
 $('btnEvo').addEventListener('click',()=>{campTab='evo';nav('camp')});
 $('btnBook').addEventListener('click',()=>nav('book'));
 $('btnQuest').addEventListener('click',()=>{AU.play('click');openQuest()});
 $('btnDuel').addEventListener('click',()=>{AU.play('click');openDuel()});
-$('btnPatch').addEventListener('click',()=>{AU.play('click');openPatch(false)});
+$('btnPatch').addEventListener('click',()=>{AU.play('click');openPatch()});
 $('btnUpd').addEventListener('click',()=>{AU.play('click');checkUpd(true)});
 $('upGo').addEventListener('click',()=>{AU.play('click');refreshPage()});
 $('upX').addEventListener('click',()=>{upX=true;$('upBar').classList.add('hidden');AU.play('click')});
@@ -2442,7 +2553,7 @@ for(let i=0;i<30;i++){const a=i/30*Math.PI*2;rc.line(300+Math.cos(a)*110,300+Mat
 rc.circle(300,300,200,{...o,stroke:'rgba(194,42,24,.18)'})}
 async function boot(){cv=$('cv');cx=cv.getContext('2d');load();qReset();swReset();
 vBump=!!(S.lastVer&&S.lastVer!==APP_VERSION);S.lastVer=APP_VERSION;save();AU.muted=S.set.muted;applyArt(S.set.art,false);
-const msgs=['กำลังจุ่มพู่กัน…','กำลังรีดกระดาษมังงะ…','กำลังฉีกมิติรอยแยก…','กำลังปลุกพระเจ้าผู้ลบกระดาษ…','กำลังเรียกนักเดินทางข้ามมิติ…'];
+const msgs=['กำลังจุ่มพู่กัน…','กำลังรีดกระดาษมังงะ…','กำลังฉีกมิติรอยแยก…','กำลังห่อของขวัญขอบคุณ…','กำลังเรียกนักเดินทางข้ามมิติ…'];
 try{await Promise.race([Promise.all([document.fonts.load('800 40px Sarabun'),document.fonts.load('700 16px Sarabun'),document.fonts.ready]),new Promise(r=>setTimeout(r,2400))])}catch(e){}
 const tasks=[scenery,...bakeAll(),titleSun,sumArt];
 for(let i=0;i<tasks.length;i++){tasks[i]();$('bbar2').style.width=Math.round((i+1)/tasks.length*100)+'%';
@@ -2456,8 +2567,8 @@ if(recovered)toast('ข้อมูลเซฟเสียหาย — กู�
 const f=parseDuel();
 if(f)setTimeout(()=>recvDuel(f),500);
 else{if(new URLSearchParams(location.search).get('duel')){toast('ลิงก์ท้าดวลไม่ถูกต้อง','error');cleanURL()}
-if(vBump)setTimeout(()=>openPatch(true),650);
-else setTimeout(()=>toast('v'+APP_VERSION+': ด่าน 16–20 • คัทซีนปริศนา • ยูนิตระดับ超越 2 ตัว','info'),900)}
+if(!S.thanksSeen){S.thanksSeen=true;save();setTimeout(openThanks,700)}
+else if(vBump)setTimeout(()=>toast('อัปเดต v'+APP_VERSION+' • เพิ่มระบบเลือกของขวัญขอบคุณ 🎁','info'),700)}
 setInterval(()=>checkUpd(false),300000);setTimeout(()=>checkUpd(false),4000);
 document.fonts.ready.then(()=>{try{scenery();titleSun();if(screen==='menu')rMenu()}catch(e){}})}
 boot();
