@@ -17,7 +17,7 @@
   --ink:#171512; --ink2:#3a3630; --gray:#8b857a; --gray2:#b9b2a4;
   --red:#c22a18; --red2:#8f1d12; --teal:#2fa8a0; --violet:#7b5cd6;
   --amber:#e8a020; --amber2:#c77f0a; --green:#3f9d4f; --blue:#2f6fd0; --pink:#ff8fb6;
-  --dbg:#8fe0a8; --dbg2:#2f8f4c; --dbgBg:#12101a;
+  --dbg:#8fe0a8; --dbg2:#2f8f4c;
   --shadow:5px 6px 0 var(--ink);
   --cvFilter:saturate(.95) contrast(1.03);
   --tone:.5;
@@ -133,7 +133,6 @@ body.dbg-on #updateBar{top:auto;bottom:10px;left:12px;max-width:min(330px,64vw)}
 #updateBar .uDot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:savePulse 1.4s infinite}
 #updateBar b{font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #updateBar .btn-sm{font-size:.76rem;padding:3px 9px;box-shadow:2px 2px 0 var(--ink)}
-/* ===== Debug Overlay ===== */
 #dbgOverlay{position:fixed;top:8px;left:8px;z-index:96;pointer-events:none;
   width:min(272px,47vw);background:rgba(12,10,18,.84);border:2px solid rgba(143,224,168,.75);
   border-radius:9px;padding:7px 9px;color:#eafff2;font-size:11px;line-height:1.5;
@@ -147,7 +146,6 @@ body.dbg-on #updateBar{top:auto;bottom:10px;left:12px;max-width:min(330px,64vw)}
 #dbgOverlay .dErr{margin-top:4px;padding-top:3px;border-top:1px dashed rgba(255,143,143,.45);
   color:#ff9b9b;font-weight:700;word-break:break-word;white-space:normal}
 #dbgOverlay .dErr.ok{color:var(--dbg);font-weight:600}
-/* ===== Admin floating panel ===== */
 #admPanel{position:fixed;top:64px;right:12px;z-index:89;width:min(324px,93vw);max-height:min(74vh,600px);
   display:flex;flex-direction:column;background:linear-gradient(165deg,#1d1828,#0e0c15);color:#eafff2;
   border:3px solid var(--dbg);border-radius:12px 4px 12px 5px;box-shadow:7px 8px 0 rgba(0,0,0,.6);overflow:hidden}
@@ -477,7 +475,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 .unitBtn.shakeNo{animation:shakeNo .3s}
 @keyframes shakeNo{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .tutBlock{pointer-events:none!important;filter:grayscale(.7);opacity:.5}
-#bossBanner{position:absolute;top:12%;left:50%;transform:translateX(-50%) scale(0);z-index:20;pointer-events:none;
+#bossBanner{position:absolute;top:13%;left:50%;transform:translateX(-50%) scale(0);z-index:20;pointer-events:none;
   background:#fffdf6;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:10px 26px;text-align:center;max-width:92%;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 #bossBanner.show{transform:translateX(-50%) scale(1);animation:bannerShake .35s .25s}
 @keyframes bannerShake{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-52%) rotate(-1.5deg)}75%{transform:translateX(-48%) rotate(1.5deg)}}
@@ -721,7 +719,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
   </div>
 
   <main>
-    <!-- ============ MENU ============ -->
     <section id="screen-menu" class="screen">
       <div class="menuInner">
         <div class="titleWrap">
@@ -736,7 +733,7 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
         </div>
 
         <div class="statusBar comicPanel rframe">
-          <span class="chip verChip" id="verChip">v1.0.4</span>
+          <span class="chip verChip" id="verChip">v1.0.5</span>
           <button id="btnPatch" class="btn btn-sm btn-amber">มีอะไรใหม่? (Patch Notes)</button>
           <button id="btnCheckUpdate" class="btn btn-sm"><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg>ตรวจหาอัปเดต</button>
           <button id="btnFashionTeaser" class="chip chip-violet asBtn"><svg viewBox="0 0 24 24"><use href="#i-shirt"/></svg>แฟชั่นมาใน v1.1</button>
@@ -787,7 +784,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
       </div>
     </section>
 
-    <!-- ============ STAGES ============ -->
     <section id="screen-stages" class="screen">
       <div class="screenHead">
         <button class="btn btn-sm" data-back><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>เมนู</button>
@@ -799,11 +795,10 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
         <span class="chip chip-teal" id="sweepChip"><svg viewBox="0 0 24 24"><use href="#i-broom"/></svg>สิทธิ์กวาดล้าง: <b id="sweepLeft">5/5</b></span>
         <span class="chip chip-gray" style="font-size:.76rem">รีเซ็ตทุกวันตามเวลาเครื่องคุณ</span>
       </div>
-      <p class="headNote">ด่านที่ผ่านแล้วจะปลดล็อก <b>ปุ่ม AUTO</b> ในฉากต่อสู้ (บอทปล่อยตัว/อัปขวด/ยิงปืนใหญ่ให้) และปุ่ม <b>กวาดล้าง (Sweep)</b> รับแต้มทันทีโดยไม่เข้าสู้ — ใช้สิทธิ์วันละ 5 ครั้ง</p>
+      <p class="headNote">ด่านที่ผ่านแล้วจะปลดล็อก <b>ปุ่ม AUTO</b> ในฉากต่อสู้ และปุ่ม <b>กวาดล้าง (Sweep)</b> รับแต้มทันทีโดยไม่เข้าสู้ — ใช้สิทธิ์วันละ 5 ครั้ง</p>
       <div class="bodyWrap" id="stageList"></div>
     </section>
 
-    <!-- ============ DECK ============ -->
     <section id="screen-deck" class="screen">
       <div class="screenHead">
         <button class="btn btn-sm" data-back><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>เมนู</button>
@@ -816,7 +811,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
       </div>
     </section>
 
-    <!-- ============ CAMP ============ -->
     <section id="screen-camp" class="screen">
       <div class="screenHead">
         <button class="btn btn-sm" data-back><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>เมนู</button>
@@ -835,7 +829,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
       </div>
     </section>
 
-    <!-- ============ BOOK ============ -->
     <section id="screen-book" class="screen">
       <div class="screenHead">
         <button class="btn btn-sm" data-back><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>เมนู</button>
@@ -850,7 +843,6 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
       </div>
     </section>
 
-    <!-- ============ BATTLE ============ -->
     <section id="screen-battle" class="screen">
       <div id="battleTop">
         <span id="stageTag">—</span>
@@ -937,8 +929,8 @@ body[data-art="manga"] .menuFighters .fR{filter:grayscale(1)}
 <script>
 (function(){'use strict';
 /* ===== เวอร์ชันแอป (ระบบตรวจอัปเดตอ่านค่าจากบรรทัดนี้ในไฟล์ที่เผยแพร่) ===== */
-const APP_VERSION='1.0.4';
-const APP_BUILD='2026-12-19a';
+const APP_VERSION='1.0.5';
+const APP_BUILD='2026-12-19b';
 
 /* =====================================================================================
    ★★★ REDEEM_CODES — รายการโค้ดของขวัญ (แก้/เพิ่มตรงนี้ที่เดียว) ★★★
@@ -951,11 +943,11 @@ const REDEEM_CODES = [
   { code:'INKGOD',       type:'unit',  unitId:4, fallbackSouls:800, label:'ปลดล็อก “ขี้ก้างปราบผี” ทันที (มีแล้วรับ 800 แต้มวิญญาณ)' },
   { code:'TRUEFORM',     type:'souls', amount:600, label:'600 แต้มวิญญาณ — ทุนวิวัฒนาการร่างหมึกคลั่ง' },
   { code:'TOWER102',     type:'souls', amount:300, label:'300 แต้มวิญญาณ — ฉลองอัปเดต v1.0.2' },
-  { code:'AUTOFARM',     type:'souls', amount:350, label:'350 แต้มวิญญาณ — ฉลองระบบ AUTO & กวาดล้าง v1.0.3' },
+  { code:'AUTOFARM',     type:'souls', amount:350, label:'350 แต้มวิญญาณ — ระบบ AUTO & กวาดล้าง' },
   { code:'TOWERFIX',     type:'souls', amount:500, label:'500 แต้มวิญญาณ — หอคอยวิญญาณซ่อมแล้ว ลุย!' }
 ];
 
-/* ===== รหัสแอดมิน (แก้ได้ที่นี่) — เข้าได้โดยแตะเครดิต/เลขเวอร์ชัน 5 ครั้งใน 3 วินาที ===== */
+/* ===== รหัสแอดมิน — เข้าโดยแตะเครดิต/เลขเวอร์ชัน 5 ครั้งใน 3 วินาที ===== */
 const ADMIN_PASS='v1234';
 
 /* =====================================================================
@@ -1130,7 +1122,7 @@ function icon(id,sz){return '<svg viewBox="0 0 24 24" style="width:'+(sz||18)+'p
 
 /* ============================ DEBUG STATE ============================ */
 const DBG={unlocked:false,overlay:false,god:false,fps:0,frames:0,acc:0,
-  lastErr:null,nan:[],scanT:0,errCount:0};
+  lastErr:null,nan:[],scanT:0,errCount:0,loopErr:0};
 function dbgError(msg,line){
   DBG.lastErr={msg:String(msg).slice(0,180),line:line||'',t:Date.now()};
   DBG.errCount++;
@@ -3083,14 +3075,13 @@ function openProfile(){
 }
 function openPatch(isUpdate){
   openModal('<h3>'+(isUpdate?('🎉 อัปเดตเป็น v'+APP_VERSION+' แล้ว!'):('อัปเดตล่าสุด — v'+APP_VERSION))+'</h3><ul class="patchList">'+
-    '<li><b>ซ่อมหอคอยวิญญาณ:</b> เขียนระบบระลอกใหม่ทั้งหมด — ยูนิตเราตั้งแนวรับหน้าประตูวิญญาณ ไม่ตีประตูอมตะอีกต่อไป ทำให้ปะทะผีทุกระลอกจริง • มีตัวนับถอยหลังพักยก ป้าย Wave/จำนวนผีที่เหลือ และกันจำนวนผีล้นจอ</li>'+
-    '<li><b>ทางเข้าหอคอยเพิ่มบนเมนูหลัก:</b> ปุ่ม “หอคอยวิญญาณ (Endless)” แสดงสถิติ Wave สูงสุด และสถานะล็อกชัดเจน เข้าได้ทั้งจากเมนูและหน้าเลือกด่าน</li>'+
-    '<li><b>บอท AUTO:</b> ใช้ได้เฉพาะด่านที่เคยชนะแล้ว — อัปขวดหมึก ปล่อยยูนิต และยิงพู่กันพิฆาตอัตโนมัติ</li>'+
-    '<li><b>กวาดล้าง (Sweep):</b> ด่านที่ผ่านแล้วรับแต้มทันที วันละ '+CFG.SWEEP_PER_DAY+' ครั้ง พร้อมตัวหนังสือคอมมิคเด้ง</li>'+
-    '<li><b>วิวัฒนาการร่างหมึกคลั่ง (Lv.10):</b> ครบ 7 ตัว เปลี่ยนรูปร่าง+ความสามารถ เช่น โล่เหล็กหมึกดำสะท้อนดาเมจ 10% และปืนใหญ่หมึกยิงระเบิดวงกว้าง</li>'+
-    '<li>ขวดหมึก Lv.4+ ผลิตไวขึ้น (Lv.8 = 88 หมึก/วิ) • กาชาการันตีตัวใหม่ทุก 20 ครั้ง • อนิเมชันสุ่มจากหลุมศพ/ประตูยมโลก</li>'+
-    '<li>ระบบตรวจอัปเดตอัตโนมัติ + แถบเตือนให้รีเฟรชเมื่อมีเวอร์ชันใหม่บนเซิร์ฟเวอร์</li>'+
-    '<li>โค้ดใหม่: <b>TOWERFIX</b> (500 แต้ม) — แลกได้ที่ปุ่มแลกโค้ดของขวัญ</li>'+
+    '<li><b>แก้หอคอยวิญญาณค้างจอว่าง (根因):</b> ตัวแปรชื่อ <b>wave</b> ถูกใช้ซ้อนกัน 2 หน้าที่ — เป็นทั้ง “เลข Wave” ของหอคอย และ “เอฟเฟกต์คลื่นพู่กัน” ทำให้ลูปเกม error ตั้งแต่เฟรมแรกจนจอว่าง แยกเป็น <b>brushWave</b> แล้ว หอคอยเล่นได้ปกติทุก Wave</li>'+
+    '<li><b>กันจอว่างถาวร:</b> ลูปต่อสู้มีตัวจับ error + วาดภาพสำรองทันที พร้อมแจ้งข้อความบนจอและใน Debug Overlay ไม่เงียบหายอีก</li>'+
+    '<li><b>แถบติดตาม Wave บนสนาม:</b> แสดงเลข Wave, หลอดความคืบหน้าการเคลียร์ และเวลานับถอยหลังพักยก อ่านสถานะได้ตลอด</li>'+
+    '<li>ยูนิตเราตั้งแนวรับหน้าประตูวิญญาณ (เส้นประ) ไม่ตีประตูอมตะ • ปะทะผีทุกระลอกจริง</li>'+
+    '<li><b>บอท AUTO</b> (เฉพาะด่านที่ผ่านแล้ว) • <b>กวาดล้าง (Sweep)</b> วันละ '+CFG.SWEEP_PER_DAY+' ครั้ง</li>'+
+    '<li><b>วิวัฒนาการร่างหมึกคลั่ง Lv.10</b> ครบ 7 ตัว • กาชาการันตีตัวใหม่ทุก 20 ครั้ง • ขวดหมึก Lv.8 = 88 หมึก/วิ</li>'+
+    '<li>ระบบตรวจอัปเดตอัตโนมัติ + แถบเตือนให้รีเฟรชเมื่อมีเวอร์ชันใหม่</li>'+
     '</ul><p style="text-align:center;margin-top:12px;font-weight:800;font-style:italic;color:var(--red)">— VR Disconnect</p>',
     {onMount:(p)=>{if(isUpdate)p.querySelector('h3').style.color='var(--red)';}});
 }
@@ -3207,7 +3198,7 @@ function secretTap(){
   }
 }
 function openAdminGate(){
-  const m=openModal('<h3>'+icon('key',22)+' ยืนยันตัวตน</h3>'+
+  return openModal('<h3>'+icon('key',22)+' ยืนยันตัวตน</h3>'+
     '<p class="redeemHint">พื้นที่นี้สำหรับผู้พัฒนาเกมเท่านั้น<br>กรอกรหัสผ่านเพื่อเปิดแผงควบคุม</p>'+
     '<div class="redeemRow"><input id="admPw" class="nameInput" type="password" maxlength="24" placeholder="รหัสผ่าน" autocomplete="off" spellcheck="false" aria-label="รหัสผ่านแอดมิน">'+
     '<button id="admGo" class="btn btn-red">เข้าสู่ระบบ</button></div>',
@@ -3215,17 +3206,13 @@ function openAdminGate(){
       const inp=p.querySelector('#admPw');
       const submit=()=>{
         const v=String(inp.value||'').trim();
-        if(v.toLowerCase()===ADMIN_PASS.toLowerCase()){
-          close();openAdminPanel();
-        }else{
-          close(); /* ปิดเงียบๆ ไม่แจ้งเตือน */
-        }
+        if(v.toLowerCase()===ADMIN_PASS.toLowerCase()){close();openAdminPanel();}
+        else close();
       };
       p.querySelector('#admGo').addEventListener('click',submit);
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
       setTimeout(()=>inp.focus(),120);
     }});
-  return m;
 }
 function admStateHTML(){
   const inB=!!B&&screen==='battle';
@@ -3260,8 +3247,7 @@ function paintAdmin(){
 }
 function openAdminPanel(){
   DBG.unlocked=true;
-  const p=$('admPanel');
-  p.classList.remove('hidden');
+  $('admPanel').classList.remove('hidden');
   paintAdmin();
   AU.play('debug');
   toast('เปิดแผงควบคุมแอดมินแล้ว (ลากแถบหัวเพื่อเลื่อน)','success');
@@ -3419,7 +3405,7 @@ function makeUnit(side,def,lv,x){
     spawnT:0.25,seed:rand(0,9),hitPlan:[],atkDur:0.5,curTgt:null,hitBase:false,
     roared:false,roarT:0,enraged:false,dead:false,spriteKey:def.key,friend:(side==='E'&&B&&!!B.duel)};
 }
-/* ---- หอคอยวิญญาณ: เครื่องระลอกใหม่ (เขียนใหม่ให้เสถียร) ---- */
+/* ---- หอคอยวิญญาณ: เลขระลอกอยู่ที่ B.wave / เอฟเฟกต์คลื่นพู่กันอยู่ที่ B.brushWave ---- */
 function waveComp(n){
   const pool=['ghost'];
   if(n>=2)pool.push('pret');
@@ -3443,7 +3429,8 @@ function beginWave(n){
   n=Math.max(1,Math.floor(Number(n)||1));
   B.wave=n;
   B.waveList=waveComp(n);
-  B.toSpawn=B.waveList.length;
+  B.waveTotal=B.waveList.length;
+  B.toSpawn=B.waveTotal;
   B.spawnT=0.8;B.clearT=0;B.waveState='spawning';
   if(n>S.bestWave){
     S.bestWave=n;persist();checkTitles();
@@ -3560,10 +3547,10 @@ function startBattle(opts){
     pBaseHp:CFG.PLAYER_BASE_HP,pBaseMax:CFG.PLAYER_BASE_HP,pFlash:0,
     eBaseHp:endless?1:(opts.duel?CFG.DUEL.baseHP:stage.hp),eBaseMax:endless?1:(opts.duel?CFG.DUEL.baseHP:stage.hp),eFlash:0,
     players:[],enemies:[],proj:[],words:[],parts:[],decals:[],floats:[],beams:[],slams:[],petals:[],petalT:0,
-    shakeT:0,shakeAmp:0,speedT:0,speedSeed:1,wave:null,flashT:0,
+    shakeT:0,shakeAmp:0,speedT:0,speedSeed:1,brushWave:null,flashT:0,
     patterns:stage?stage.waves.map(w=>({...w,next:w.start})):[],
     surgeNext:CFG.SURGE_EVERY,bossDone:false,bonusSouls:0,killCount:0,spawnCount:0,
-    wave:0,waveList:[],toSpawn:0,spawnT:0,clearT:0,waveState:'break',breakT:1,wavesCleared:0,endlessSouls:0,
+    wave:0,waveList:[],waveTotal:0,toSpawn:0,spawnT:0,clearT:0,waveState:'break',breakT:1,wavesCleared:0,endlessSouls:0,
     aiWallet:CFG.DUEL.aiStart,aiLv:clamp(S.bottleLv,1,CFG.ECON.maxBottle),aiCd:{},aiThinkT:0,aiCharge:0,
     seenToast:false,lastWordT:0,bannerTimer:null,hud:{},resultSouls:0,firstClear:false};
   B.auto=autoEligible()&&!!S.settings.auto&&!firstTutorial;
@@ -3658,7 +3645,7 @@ function fireCannon(side){
       e.hp-=CFG.CANNON.dmg;e.flashT=0.15;e.hpBarT=2;
       if(!e.def.kbImmune){e.kbV=CFG.CANNON.kb;e.stunT=Math.max(e.stunT,CFG.CANNON.stun);}
       if(e.hp<=0)killUnit(e);});
-    B.wave={t:0,dir:'P'};B.shakeT=0.7;B.shakeAmp=14;B.speedT=0.6;B.speedSeed=Math.floor(rand(1,999));B.flashT=0.12;
+    B.brushWave={t:0,dir:'P'};B.shakeT=0.7;B.shakeAmp=14;B.speedT=0.6;B.speedSeed=Math.floor(rand(1,999));B.flashT=0.12;
     addWord(640,260,'ปาดหมึกพิฆาต!!','special');
     AU.play('cannon');tutNotify('cannon');
   }else{
@@ -3667,7 +3654,7 @@ function fireCannon(side){
       p.hp-=CFG.CANNON.aiDmg;p.flashT=0.15;p.hpBarT=2;
       if(!p.def.kbImmune){p.kbV=-CFG.CANNON.kb;p.stunT=Math.max(p.stunT,0.5);}
       if(p.hp<=0)killUnit(p);});
-    B.wave={t:0,dir:'E'};B.shakeT=0.5;B.shakeAmp=10;
+    B.brushWave={t:0,dir:'E'};B.shakeT=0.5;B.shakeAmp=10;
     addWord(640,260,'ปาดหมึกพิฆาต!!','special');
     AU.play('cannon');
   }
@@ -4019,7 +4006,7 @@ function update(sim,real){
   B.speedT=Math.max(0,B.speedT-real);
   B.flashT=Math.max(0,B.flashT-real);
   B.pFlash=Math.max(0,B.pFlash-real);B.eFlash=Math.max(0,B.eFlash-real);
-  if(B.wave){B.wave.t+=real/0.5;if(B.wave.t>=1)B.wave=null;}
+  if(B.brushWave){B.brushWave.t+=real/0.5;if(B.brushWave.t>=1)B.brushWave=null;}
   B.petalT-=real;
   if(B.petalT<=0){B.petalT=rand(0.25,0.6);
     if(B.petals.length<14)B.petals.push({x:rand(0,VW),y:-8,vx:rand(-34,-10),vy:rand(20,40),rot:rand(0,6),vr:rand(-2,2),size:rand(3.5,6.5),sw:rand(0,6),t:0});}
@@ -4138,7 +4125,6 @@ function renderBattle(){
   cx.drawImage(SCN.hills.c,0,GROUND-2-240*hs,VW,240*hs);
   const stripH=230*Math.max(SC,0.45);
   cx.drawImage(SCN.strip.c,0,GROUND+12*Math.max(SC,0.45)-stripH,VW,stripH);
-  /* แนวตั้งรับหอคอย */
   if(B.endless){
     const hx=CFG.WORLD.holdX*SC;
     cx.save();cx.globalAlpha=.32;cx.strokeStyle='#ffd98a';cx.lineWidth=2;cx.setLineDash([8,7]);
@@ -4197,9 +4183,9 @@ function renderBattle(){
     else cx.drawImage(SCN.beam.c,0,y,Math.max(1,fromX),h);
     cx.restore();
   });
-  if(B.wave){
-    const k=Math.max(SC,0.4),pr=B.wave.t,w=1400*k,h=180*k;
-    const rightward=B.wave.dir==='P';
+  if(B.brushWave){
+    const k=Math.max(SC,0.4),pr=B.brushWave.t,w=1400*k,h=180*k;
+    const rightward=B.brushWave.dir==='P';
     const x=rightward?lerp(-w-80,VW+80,pr):lerp(VW+80,-w-80,pr);
     cx.globalAlpha=0.92;
     cx.drawImage(SCN.wave.c,x,GROUND-h*0.82,w,h);
@@ -4257,7 +4243,6 @@ function renderBattle(){
   [[m,m,1,1],[VW-m,m,-1,1],[m,VH-m,1,-1],[VW-m,VH-m,-1,-1]].forEach(c=>{
     cx.beginPath();cx.moveTo(c[0]+c[2]*L,c[1]);cx.lineTo(c[0],c[1]);cx.lineTo(c[0],c[1]+c[3]*L);cx.stroke();
   });
-  /* ป้ายสถานะบนสนาม (AUTO / GOD) */
   const badges=[];
   if(B.auto&&!B.ended)badges.push({t:'AUTO กำลังฟาร์ม',c:'#8fe0a8'});
   if(DBG.god)badges.push({t:'GOD MODE',c:'#ffd98a'});
@@ -4274,6 +4259,25 @@ function renderBattle(){
     cx.fillText(bd.t,px+27,py+ph/2+1);
     cx.restore();
   });
+  /* แถบติดตาม Wave ของหอคอย */
+  if(B.endless){
+    const pw=Math.min(268,VW*0.5),ph=30,px=VW/2-pw/2,py=10;
+    const total=Math.max(1,B.waveTotal||1);
+    const left=B.enemies.length+B.toSpawn;
+    const prog=B.waveState==='break'?1:clamp(1-left/total,0,1);
+    cx.save();
+    cx.fillStyle='rgba(23,21,18,.84)';cx.fillRect(px,py,pw,ph);
+    cx.strokeStyle='#c3aef2';cx.lineWidth=2.4;cx.strokeRect(px,py,pw,ph);
+    cx.font='800 14px '+CFONT;cx.fillStyle='#ffd98a';cx.textAlign='left';cx.textBaseline='middle';
+    cx.fillText('WAVE '+B.wave,px+10,py+11);
+    cx.font='700 11px '+CFONT;cx.fillStyle='#eafff2';cx.textAlign='right';
+    cx.fillText(B.waveState==='break'?('ถัดไปใน '+Math.max(0,B.breakT).toFixed(1)+'s'):('เหลือ '+left+' ตัว'),px+pw-10,py+11);
+    cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(px+10,py+ph-9,pw-20,5);
+    const bg2=cx.createLinearGradient(px+10,0,px+pw-10,0);
+    bg2.addColorStop(0,'#7b5cd6');bg2.addColorStop(1,'#ffd98a');
+    cx.fillStyle=bg2;cx.fillRect(px+10,py+ph-9,(pw-20)*prog,5);
+    cx.restore();
+  }
 }
 function drawUnit(u){
   const s=SPR[u.spriteKey];if(!s)return;
@@ -4351,7 +4355,7 @@ function drawBase(side){
   cx.restore();
   const bw=Math.min(220,VW*0.3),bh=18;
   const bcx=clamp(bx,bw/2+6,VW-bw/2-6);
-  const barY=Math.max(36,GROUND-h-14);
+  const barY=Math.max(46,GROUND-h-14);
   cx.fillStyle='#fdfaf2';cx.fillRect(bcx-bw/2,barY,bw,bh);
   cx.fillStyle=isP?'#171512':'#6a5a8f';
   cx.fillRect(bcx-bw/2+2,barY+2,(bw-4)*(B.endless&&!isP?1:clamp(hp/max,0,1)),bh-4);
@@ -4546,7 +4550,6 @@ function bindEvents(){
   $('btnRestart').addEventListener('click',()=>{const o=B.opts;togglePause(false);startBattle(o);});
   $('btnQuit').addEventListener('click',()=>{togglePause(false);exitBattle();});
   $('tutSkip').addEventListener('click',()=>{AU.play('click');tutEnd(false);});
-  /* secret admin trigger: แตะเครดิต/เลขเวอร์ชัน 5 ครั้งใน 3 วิ */
   ['creditStamp','creditFoot','verChip'].forEach(id=>{const el=$(id);if(el)el.addEventListener('click',secretTap);});
   bindAdminDrag();
   document.addEventListener('pointerdown',()=>{AU.ensure();if(!AU.muted&&AU.music.kind===null)updateMusicState();},{passive:true});
@@ -4589,7 +4592,22 @@ function bindEvents(){
   $('canvasWrap').addEventListener('contextmenu',e=>e.preventDefault());
 }
 
-/* ============================ MAIN LOOP ============================ */
+/* ============================ MAIN LOOP (มีตัวกันจอว่าง) ============================ */
+function fallbackRender(err){
+  if(!cx)return;
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  const g=cx.createLinearGradient(0,0,0,VH);
+  g.addColorStop(0,'#2a2036');g.addColorStop(1,'#4a3557');
+  cx.fillStyle=g;cx.fillRect(0,0,VW,VH);
+  cx.textAlign='center';cx.textBaseline='middle';
+  cx.font='800 '+Math.round(Math.min(26,VW*0.045))+'px '+CFONT;
+  cx.fillStyle='#ffd98a';cx.fillText('ฉากต่อสู้ขัดข้องชั่วคราว',VW/2,VH/2-24);
+  cx.font='600 '+Math.round(Math.min(15,VW*0.028))+'px '+CFONT;
+  cx.fillStyle='#ff9b9b';
+  cx.fillText(String((err&&err.message)||err).slice(0,72),VW/2,VH/2+6);
+  cx.fillStyle='#eafff2';
+  cx.fillText('กด “เริ่มด่านใหม่” ในปุ่มพักเกม หรือกด P แล้วเริ่มใหม่',VW/2,VH/2+32);
+}
 let lastT=performance.now();
 function loop(now){
   requestAnimationFrame(loop);
@@ -4598,14 +4616,25 @@ function loop(now){
   if(DBG.acc>=0.25){DBG.fps=Math.round(DBG.frames/DBG.acc);DBG.frames=0;DBG.acc=0;}
   if(B&&screen==='battle'){
     const sim=(B.paused||B.tutPause)?0:dt*B.speed;
-    update(sim,dt);
-    renderBattle();
-    updateHUD();
+    try{
+      update(sim,dt);
+      renderBattle();
+      updateHUD();
+      DBG.loopErr=0;
+    }catch(err){
+      DBG.loopErr=(DBG.loopErr||0)+1;
+      if(DBG.loopErr<4||DBG.loopErr%120===0)dbgError('loop: '+((err&&err.message)||err),'battle');
+      if(DBG.loopErr===1){
+        toast('ฉากต่อสู้ขัดข้อง — ระบบกำลังกู้คืน (กด P → เริ่มด่านใหม่ได้)','error');
+        AU.play('error');
+      }
+      try{fallbackRender(err);}catch(_){}
+    }
   }
   if(DBG.overlay){
     DBG.scanT+=dt;
-    if(DBG.scanT>=0.3){DBG.scanT=0;dbgScan();}
-    dbgPaint();
+    if(DBG.scanT>=0.3){DBG.scanT=0;try{dbgScan();}catch(_){}}
+    try{dbgPaint();}catch(_){}
   }
 }
 
@@ -4659,7 +4688,7 @@ async function boot(){
   else{
     if(new URLSearchParams(location.search).get('duel')){toast('ลิงก์ท้าดวลไม่ถูกต้องหรือเสียหาย','error');cleanDuelURL();}
     if(versionBump)setTimeout(()=>openPatch(true),650);
-    else setTimeout(()=>toast('v'+APP_VERSION+': หอคอยวิญญาณซ่อมแล้ว 🗼 ไต่ได้ไม่สะดุด!','info'),900);
+    else setTimeout(()=>toast('v'+APP_VERSION+': หอคอยวิญญาณเล่นได้แล้ว 🗼 (แก้ตัวแปรชนกันที่ทำให้จอว่าง)','info'),900);
   }
   setInterval(()=>checkUpdate(false),CFG.UPDATE_CHECK_MS);
   setTimeout(()=>checkUpdate(false),4000);
