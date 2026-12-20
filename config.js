@@ -1,4 +1,4 @@
-window.APP_VERSION='5.0.0';
+window.APP_VERSION='5.0.1';
 window.ADMIN_PASS='v1234';
 window.clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 window.CFG={
@@ -122,3 +122,26 @@ TITLES:[
 {id:'paperkeeper',n:'ผู้พิทักษ์กระดาษ',c:'ชนะด่าน 20 (จบบทที่ 1)',f:s=>!!s.cleared[20]},
 {id:'seasurvivor',n:'ผู้รอดชีวิตแห่งทะเลหมึก',c:'ชนะด่าน 25',f:s=>!!s.cleared[25]},
 {id:'sovereignbane',n:'ผู้พิชิตผู้คุมกฎ',c:'ชนะด่าน 30 (ราชันย์ทะเลหมึก)',f:s=>!!s.cleared[30]}]};
+
+/* ============================================================
+   ตัวแปลงชื่อฟิลด์ — แก้บั๊กศัตรู/บอสมองไม่เห็น
+   เครื่องยนต์อ่านทั้งชื่อสั้น (k/n/sc/spd/rng/per) และชื่อยาว
+   (key/name/scale/speed/range/period) จึงต้องให้มีครบทั้งสองแบบ
+   ============================================================ */
+(function(){
+const MAP={k:'key',n:'name',d:'desc',pro:'pros',con:'cons',acc:'accent',
+sc:'scale',spd:'speed',rng:'range',per:'period',wp:'weapon'};
+function dual(o){
+ if(!o||typeof o!=='object')return;
+ for(const s in MAP){const L=MAP[s];
+  if(o[s]!==undefined&&o[L]===undefined)o[L]=o[s];
+  else if(o[L]!==undefined&&o[s]===undefined)o[s]=o[L]}
+ if(!o.key&&o.id)o.key='unit'+o.id;
+}
+Object.values(CFG.FOES).forEach(dual);
+Object.values(CFG.BOSSES).forEach(dual);
+CFG.UNITS.forEach(u=>{dual(u);if(u.ev)dual(u.ev)});
+/* ยืนยันว่าทุกตัวมี key ตรงกับที่ bake() ใช้สร้างสไปรต์ */
+Object.values(CFG.FOES).forEach(e=>{if(!e.key)e.key=e.k});
+Object.values(CFG.BOSSES).forEach(b=>{if(!b.key)b.key=b.k});
+})();
