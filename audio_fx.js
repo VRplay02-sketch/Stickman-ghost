@@ -1,3 +1,4 @@
+/* เสียงทั้งหมดสังเคราะห์สดด้วย Web Audio API — ไม่มีไฟล์เสียงภายนอก */
 window.AU={ctx:null,mst:null,sfx:null,mus:null,nz:null,mute:false,last:{},onMute:null,
 music:{kind:null,timer:null,next:0,step:0,wind:null},
 init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return}

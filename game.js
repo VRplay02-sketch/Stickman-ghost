@@ -16,18 +16,25 @@ b.textContent='ข้อผิดพลาดที่ตรวจพบ (ถ่
 window.addEventListener('error',e=>errBar((e.message||'error')+' @'+(e.filename?String(e.filename).split('/').pop():'inline')+(e.lineno?':'+e.lineno:'')));
 window.addEventListener('unhandledrejection',e=>errBar('promise: '+((e.reason&&e.reason.message)||e.reason)));
 function safe(l,fn){try{return fn()}catch(e){errBar(l+' → '+(e&&e.message||e));return undefined}}
+const AUTO_MODES=[
+{id:'eco',n:'เร่งเศรษฐกิจ',short:'เร่งขวด',share:.28,desc:'อัปขวดหมึกก่อน ปล่อยตัวถูกถี่ เหมาะกับด่านต้นที่อยากปั้นรายได้ไว'},
+{id:'balanced',n:'สมดุล',short:'สมดุล',share:.58,desc:'ปันรายได้ส่วนหนึ่งเก็บให้ตัวใหญ่ตามลำดับทีม ที่เหลือเลี้ยงแนวหน้า — ทุกตัวได้ออก'},
+{id:'heavy',n:'ทุ่มตัวใหญ่',short:'ตัวใหญ่',share:.82,desc:'เทรายได้เกือบทั้งหมดให้ตัวแพงสุดในทีม เหมาะกับด่านท้ายที่ศัตรูเกราะหนา'}];
+const AM=id=>AUTO_MODES.find(m=>m.id===id)||AUTO_MODES[1];
 
 let S=null,warned=false,flashT=null,saveT=null,verBump=false;
 function fresh(){const u={};C.UNITS.forEach(x=>u[x.id]={lv:1,unlocked:x.id<=3,evolved:false});
 return{name:'ขี้ก้างโนเนม',title:'rookie',titles:['rookie','beta'],souls:200,units:u,deck:[1,2,3],cleared:{},seen:{},cuts:{},
 quests:{date:today(),kills:0,spawns:0,wins:0,claimed:[false,false,false],bonus:false},
-set:{mute:false,speed:1,art:'blend',auto:false},stats:{wins:0,kills:0,spawns:0,rolls:0,pity:0,sweeps:0},
+set:{mute:false,speed:1,art:'blend',auto:false,autoMode:'balanced'},stats:{wins:0,kills:0,spawns:0,rolls:0,pity:0,sweeps:0},
 bottle:1,tut:false,gift:'',letterSeen:false,lastVer:'',sweep:{date:today(),used:0}}}
 function sanitize(r){const d=fresh();if(!r||typeof r!=='object')return d;
 try{if(typeof r.name==='string'&&r.name.trim())d.name=r.name.trim().slice(0,16);
 if(typeof r.souls==='number'&&isFinite(r.souls))d.souls=cl(Math.floor(r.souls),0,9999999);
-if(r.units)C.UNITS.forEach(u=>{const x=r.units[u.id];if(x&&typeof x==='object'){d.units[u.id].lv=cl(Math.floor(Number(x.lv)||1),1,C.MAXLV);
-d.units[u.id].unlocked=u.id<=3||!!x.unlocked;d.units[u.id].evolved=!!x.evolved&&d.units[u.id].unlocked&&d.units[u.id].lv>=C.EVOLV}});
+if(r.units)C.UNITS.forEach(u=>{const x=r.units[u.id];if(x&&typeof x==='object'){
+d.units[u.id].lv=cl(Math.floor(Number(x.lv)||1),1,C.MAXLV);
+d.units[u.id].unlocked=u.id<=3||!!x.unlocked;
+d.units[u.id].evolved=!!x.evolved&&d.units[u.id].unlocked&&d.units[u.id].lv>=C.EVOLV}});
 if(Array.isArray(r.deck))d.deck=[...new Set(r.deck.filter(i=>U(i)&&d.units[i].unlocked))].slice(0,5);
 if(!d.deck.length)d.deck=[1,2,3];
 if(r.cleared)for(let i=1;i<=C.MAXSTAGE;i++)if(r.cleared[i])d.cleared[i]=true;
@@ -35,16 +42,23 @@ if(d.cleared[12]){d.units[8].unlocked=true;d.units[9].unlocked=true}
 if(d.cleared[18]){d.units[10].unlocked=true;d.units[11].unlocked=true}
 if(r.seen)[...Object.keys(C.FOES),...Object.keys(C.BOSSES)].forEach(k=>{if(r.seen[k])d.seen[k]=true});
 if(r.cuts)C.CUTS.forEach(c=>{if(r.cuts[c.id])d.cuts[c.id]=true});
+if(r.intro16)d.cuts.rift16=true;if(r.intro21)d.cuts.gate21=true;
 C.CUTS.forEach(c=>{if(d.cleared[c.stage])d.cuts[c.id]=true});
-if(Array.isArray(r.titles))d.titles=[...new Set(['rookie','beta',...r.titles.filter(t=>C.TITLES.some(x=>x.id===t))])];
-if(d.titles.includes(r.title))d.title=r.title;
+const keep=['rookie','beta','hunter','collector','kingbane','immortal','trueform','sweeper','mythic','riftwalker','overlord','paperkeeper','seasurvivor','sovereignbane'];
+const oldMap={betatester:'beta',brushmage:'collector',overlordbane:'kingbane',overlordrank:'overlord',voidslayer:'paperkeeper'};
+if(Array.isArray(r.titles)){const mp=r.titles.map(t=>oldMap[t]||t).filter(t=>keep.includes(t));d.titles=[...new Set(['rookie','beta',...mp])]}
+const wt=oldMap[r.title]||r.title;if(d.titles.includes(wt))d.title=wt;
 if(r.quests&&r.quests.date===today()){['kills','spawns','wins'].forEach(k=>d.quests[k]=cl(Math.floor(Number(r.quests[k])||0),0,9999));
 if(Array.isArray(r.quests.claimed))d.quests.claimed=[0,1,2].map(i=>!!r.quests.claimed[i]);d.quests.bonus=!!r.quests.bonus}
-if(r.set){d.set.mute=!!r.set.mute;d.set.speed=r.set.speed===2?2:1;d.set.auto=!!r.set.auto;if(C.ARTS.some(a=>a.id===r.set.art))d.set.art=r.set.art}
+if(r.set){d.set.mute=!!r.set.mute||!!r.set.muted;d.set.speed=r.set.speed===2?2:1;d.set.auto=!!r.set.auto;
+if(C.ARTS.some(a=>a.id===r.set.art))d.set.art=r.set.art;
+if(AUTO_MODES.some(m=>m.id===r.set.autoMode))d.set.autoMode=r.set.autoMode}
 if(r.stats){['wins','kills','spawns','rolls','sweeps'].forEach(k=>d.stats[k]=cl(Math.floor(Number(r.stats[k])||0),0,999999));
 d.stats.pity=cl(Math.floor(Number(r.stats.pity)||0),0,C.GA.pity)}
-d.bottle=cl(Math.floor(Number(r.bottle)||1),1,8);d.tut=!!r.tut;
-if(typeof r.gift==='string'&&GIFT(r.gift))d.gift=r.gift;d.letterSeen=!!r.letterSeen;
+d.bottle=cl(Math.floor(Number(r.bottle)||Number(r.bottleLv)||1),1,8);
+d.tut=!!r.tut||!!r.tutDone;
+if(typeof r.gift==='string'&&GIFT(r.gift))d.gift=r.gift;
+d.letterSeen=!!r.letterSeen||!!r.thanksSeen;
 if(typeof r.lastVer==='string')d.lastVer=r.lastVer.slice(0,16);
 if(r.sweep&&r.sweep.date===today())d.sweep.used=cl(Math.floor(Number(r.sweep.used)||0),0,C.SWEEP)}catch(e){return fresh()}
 return d}
@@ -77,9 +91,8 @@ delete d.hpX;delete d.atkX;delete d.spdX;delete d.perX;delete d.rngX;delete d.ev
 dcache.set(k,d);return d}
 const aDef=id=>resolve(id,!!(S&&S.units[id]&&S.units[id].evolved));
 
-/* ── ตัววาดเส้นพู่กันสำรอง (ชื่อสั้นครบ) ── */
-class Brush{constructor(c){this.x=c.getContext('2d');this.sd=7}
-r(o){return sr((o&&o.seed)||this.sd)}
+class Brush{constructor(c){this.x=c.getContext('2d')}
+r(o){return sr((o&&o.seed)||7)}
 st(o){const x=this.x;x.strokeStyle=(o&&o.stroke)||'#16130f';x.lineWidth=(o&&o.strokeWidth)||2;x.lineCap='round';x.lineJoin='round'}
 jl(a,b,c,d,o,r){const x=this.x,j=((o&&o.roughness)||1.5)*1.2;for(let p=0;p<2;p++){x.beginPath();x.moveTo(a+(r()-.5)*j,b+(r()-.5)*j);
 x.quadraticCurveTo((a+c)/2+(r()-.5)*j*2,(b+d)/2+(r()-.5)*j*2,c+(r()-.5)*j,d+(r()-.5)*j);x.stroke()}}
@@ -102,20 +115,14 @@ const l=p[p.length-1];x.lineTo(l[0]+(r()-.5)*j,l[1]+(r()-.5)*j);x.stroke()}}
 arc(cx,cy,w,h,s,e,closed,o){this.st(o);const r=this.r(o),p=[];for(let i=0;i<=14;i++){const a=s+(e-s)*i/14;
 p.push([cx+Math.cos(a)*w/2*(1+(r()-.5)*.04),cy+Math.sin(a)*h/2*(1+(r()-.5)*.04)])}if(closed)this.fl(p,o);const x=this.x;
 x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));if(closed)x.closePath();x.stroke()}}
-
-/* ── ตัวเชื่อม: การันตีว่า rc มี poly / rect เสมอ ── */
-function RC(cv){
- let rc=null;
- try{if(window.rough&&typeof window.rough.canvas==='function')rc=window.rough.canvas(cv)}catch(e){rc=null}
- if(!rc)return new Brush(cv);
- try{
-  if(typeof rc.poly!=='function'&&typeof rc.polygon==='function')rc.poly=function(p,o){return rc.polygon(p,o)};
-  if(typeof rc.rect!=='function'&&typeof rc.rectangle==='function')rc.rect=function(x,y,w,h,o){return rc.rectangle(x,y,w,h,o)};
- }catch(e){}
- const need=['line','rect','poly','circle','ellipse','curve','arc'];
- const missing=need.filter(k=>typeof rc[k]!=='function');
- if(missing.length){const fb=new Brush(cv);missing.forEach(k=>{rc[k]=function(){return fb[k].apply(fb,arguments)}})}
- return rc}
+function RC(cv){let rc=null;
+try{if(window.rough&&typeof window.rough.canvas==='function')rc=window.rough.canvas(cv)}catch(e){rc=null}
+if(!rc)return new Brush(cv);
+try{if(typeof rc.poly!=='function'&&typeof rc.polygon==='function')rc.poly=function(p,o){return rc.polygon(p,o)};
+if(typeof rc.rect!=='function'&&typeof rc.rectangle==='function')rc.rect=function(x,y,w,h,o){return rc.rectangle(x,y,w,h,o)}}catch(e){}
+const need=['line','rect','poly','circle','ellipse','curve','arc'],miss=need.filter(k=>typeof rc[k]!=='function');
+if(miss.length){const fb=new Brush(cv);miss.forEach(k=>{rc[k]=function(){return fb[k].apply(fb,arguments)}})}
+return rc}
 
 const SPR={},tints=new Map();
 const POSE={idle:{bob:0,lean:0,lL:[.14,.04],lR:[-.14,-.04],aL:[-.28,-.18],aR:[.28,.18],w:.55},
@@ -285,8 +292,7 @@ function bake(key,o){const lw=o.lw||200,lh=o.lh||200,res=o.res||1.5,fr={};let i=
 for(const p of ['idle','walk0','walk1','atk0','atk1']){const c=document.createElement('canvas');c.width=lw*res;c.height=lh*res;
 const x=c.getContext('2d');x.scale(res,res);
 try{fighter(RC(c),x,{...o,lw,lh},p,11+i*7)}catch(e){errBar('วาด '+key+'/'+p+' → '+(e&&e.message||e))}
-fr[p]=c;i++}
-SPR[key]={fr,lw,lh}}
+fr[p]=c;i++}SPR[key]={fr,lw,lh}}
 function tint(src,col){const k=src.__id||(src.__id='t'+Math.random().toString(36).slice(2)),ck=k+col;
 if(tints.has(ck))return tints.get(ck);const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
 const x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);tints.set(ck,c);return c}
@@ -386,11 +392,11 @@ x.font='800 26px '+F;x.fillStyle='#ffe6b4';x.textAlign='center';x.fillText('Lv.'
 function bakeAll(){const t=[];
 C.UNITS.forEach(u=>{t.push(()=>bake(u.key,{lw:200,lh:200,sw:u.sw,color:'#16130f',acc:u.acc,wp:u.wp,hat:u.hat,scarf:u.scarf,look:u.look||{robe:u.robe},heavy:u.star>=3}));
 if(u.ev)t.push(()=>{const d=resolve(u.id,true);bake(d.key,{lw:200,lh:200,sw:d.sw,color:'#16130f',acc:d.acc,wp:d.wp,hat:d.hat,scarf:d.scarf,look:d.look,evolved:true,heavy:true})})});
-Object.values(C.FOES).forEach(e=>{const L=e.look;t.push(()=>bake(e.k,{lw:200,lh:L.base==='pret'?280:200,sw:e.sw,
+Object.values(C.FOES).forEach(e=>{const L=e.look;t.push(()=>bake(e.key,{lw:200,lh:L.base==='pret'?280:200,sw:e.sw,
 color:L.gold?'#a8760c':(L.abyss?'#3a0d12':'#5c4a8f'),acc:L.abyss?'#ff6a44':(L.gold?'#e0a422':(L.base==='skull'?'#8fa3b5':'#8a5fd0')),
 glow:L.abyss?'rgba(255,106,68,.7)':'rgba(107,75,184,.7)',ghost:true,wp:L.wp||'none',look:L}))});
 Object.values(C.BOSSES).forEach(b=>{const L=b.look,big=L.base==='eraser'||L.base==='void'||L.base==='sovereign';
-t.push(()=>bake(b.k,{lw:big?280:240,lh:big?280:(L.base==='pret'?300:220),res:2,sw:b.sw,
+t.push(()=>bake(b.key,{lw:big?280:240,lh:big?280:(L.base==='pret'?300:220),res:2,sw:b.sw,
 color:L.abyss?'#3a0d12':'#4d3f78',acc:b.acc||'#8a5fd0',glow:L.abyss?'rgba(255,60,40,.7)':'rgba(107,75,184,.8)',
 ghost:false,wp:L.scythe?'scythe':'none',look:L,heavy:true}))});return t}
 
@@ -416,7 +422,8 @@ function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remov
 const el=$('s-'+id);if(el)el.classList.add('on');screen=id;
 safe('screen:'+id,()=>{if(SCREENS[id])SCREENS[id]()});
 ['spd','pause','auto'].forEach(k=>$(k).classList.toggle('hide',id!=='battle'));
-if(id==='battle')paintAuto();safe('music',musicState)}
+if(id==='battle'){paintAuto();buildAutoStrip()}else removeAutoStrip();
+safe('music',musicState)}
 function nav(id){if(wiping)return;wiping=true;AU.play('click');$('wipe').classList.add('on');
 setTimeout(()=>{show(id);setTimeout(()=>{$('wipe').classList.remove('on');wiping=false},80)},300)}
 function musicState(){if(AU.mute)return;
@@ -457,7 +464,7 @@ h+='<div class="gc'+(f?' feat':'')+'" style="animation-delay:'+(i*.09)+'s">'+(f?
 h+='</div><div class="ovb"><button class="btn b-red" data-ok>เยี่ยม!</button></div>';
 modal(h,{mount:(p,close)=>{res.forEach((r,i)=>{const el=p.querySelector('[data-p="'+i+'"]');if(el)el.appendChild(port(U(r.id).key,78))});
 p.querySelector('[data-ok]').addEventListener('click',()=>{AU.play('click');close();rCamp()});AU.play(res.some(r=>r.isNew)?'unlock':'coin')}})}
-function ensureSprite(d,evolved){if(SPR[d.key])return;
+function ensureSprite(d,evolved){if(!d||SPR[d.key])return;
 bake(d.key,{lw:200,lh:200,sw:d.sw,color:'#16130f',acc:d.acc,wp:d.wp,hat:d.hat,scarf:d.scarf,look:d.look||{},evolved:!!evolved,heavy:true})}
 function doEvolve(id){const b=U(id),st=S.units[id];if(!b||!b.ev)return;
 if(!st.unlocked){toast('ต้องปลดล็อกยูนิตนี้ก่อน','warn');return}
@@ -524,7 +531,10 @@ c.insertAdjacentHTML('beforeend','<div class="n">'+(open?esc(d.n):'???')+'</div>
 c.addEventListener('click',()=>{if(!open){toast('ต้องสุ่มกาชา หรือผ่านด่าน '+(u.tier==='over'?18:12),'warn');AU.play('error');return}
 const ix=S.deck.indexOf(u.id);if(ix>=0){S.deck.splice(ix,1);AU.play('click')}
 else if(S.deck.length>=5){toast('ทีมเต็ม 5 ช่องแล้ว','warn');AU.play('error');return}
-else{S.deck.push(u.id);AU.play('spawn')}save();rDeck()});g.appendChild(c)})}
+else{S.deck.push(u.id);AU.play('spawn')}save();rDeck()});g.appendChild(c)});
+const note=document.createElement('div');note.className='warn';note.style.width='100%';
+note.innerHTML='กลยุทธ์ AUTO ตอนนี้: <b>'+esc(AM(S.set.autoMode).n)+'</b> — '+esc(AM(S.set.autoMode).desc)+' (เปลี่ยนได้ในฉากต่อสู้)';
+g.appendChild(note)}
 function setCampTab(t){campTab=t;AU.play('click');rCamp()}
 function rCamp(){$('cpSouls').textContent=fmt(S.souls);
 [['tabUp','up'],['tabEvo','evo'],['tabGa','ga'],['tabBot','bot']].forEach(([id,t])=>$(id).classList.toggle('on',campTab===t));
@@ -569,10 +579,10 @@ body.appendChild(w);$('r1').addEventListener('click',()=>doGacha(1));$('r5').add
 else{const lv=S.bottle,ok=!!S.cleared[3],w=document.createElement('div');w.className='botw';w.appendChild(bottleArt(lv,158));
 let pips='<div class="pips">';for(let i=1;i<=8;i++)pips+='<div class="pip'+(i<=lv?' on':'')+(i>=4?' hot':'')+'">'+i+'</div>';pips+='</div>';
 const i2=inc(lv),nx=Math.min(8,lv+1),ni=inc(nx);
-w.insertAdjacentHTML('beforeend','<h3 style="font-size:1.25rem;font-weight:800">ขวดหมึกถาวร Lv.'+lv+(lv>=4?' ⚡':'')+'</h3><p class="hint" style="max-width:450px">อัปด้วยแต้มวิญญาณแล้ว <b>ทุกด่านเริ่มที่เลเวลนี้ทันที</b></p>'+pips+'<div class="two"><div class="stat'+(lv>=4?' hot':'')+'"><div class="l">หมึก/วินาที</div><div class="v">'+i2.toFixed(1)+'</div>'+(lv<8?'<div class="n">→ '+ni.toFixed(1)+'</div>':'<div class="n">สูงสุดแล้ว</div>')+'</div><div class="stat"><div class="l">เพดานเก็บหมึก</div><div class="v">'+fmt(wcap(lv))+'</div>'+(lv<8?'<div class="n">→ '+fmt(wcap(nx))+'</div>':'')+'</div></div>');
+w.insertAdjacentHTML('beforeend','<h3 style="font-size:1.25rem;font-weight:800">ขวดหมึกถาวร Lv.'+lv+(lv>=4?' ⚡':'')+'</h3><p class="hint" style="max-width:450px">อัปด้วยแต้มวิญญาณแล้ว <b>ทุกด่านเริ่มที่เลเวลนี้ทันที</b> — Lv.8 ผลิต 110 หมึก/วิ เก็บได้ 6,700</p>'+pips+'<div class="two"><div class="stat'+(lv>=4?' hot':'')+'"><div class="l">หมึก/วินาที</div><div class="v">'+i2.toFixed(1)+'</div>'+(lv<8?'<div class="n">→ '+ni.toFixed(1)+'</div>':'<div class="n">สูงสุดแล้ว</div>')+'</div><div class="stat"><div class="l">เพดานเก็บหมึก</div><div class="v">'+fmt(wcap(lv))+'</div>'+(lv<8?'<div class="n">→ '+fmt(wcap(nx))+'</div>':'')+'</div></div>');
 let tb='<div class="itab"><div class="h"><span>เลเวล</span><span>หมึก/วิ</span><span>เพดาน</span></div>';
 for(let i=1;i<=8;i++)tb+='<div class="r'+(i===lv?' cur':'')+(i>=4?' hot':'')+'"><span>'+i+'</span><b>'+inc(i).toFixed(1)+'</b><span>'+fmt(wcap(i))+'</span></div>';
-w.insertAdjacentHTML('beforeend',tb+'</div><div class="warn">Lv.4+ โหมดเร่งผลิต — Lv.8 = 86 หมึก/วิ จำเป็นมากสำหรับทะเลหมึกคลั่ง</div>');
+w.insertAdjacentHTML('beforeend',tb+'</div><div class="warn">Lv.3 เก็บได้ 3,200 — ซื้อตัวแพงสุด 2,600 ได้แล้ว • Lv.8 เก็บ 6,700 สำรองได้ 2 ตัว</div>');
 if(!ok)w.insertAdjacentHTML('beforeend','<div class="lockmsg">ปลดล็อกหลังผ่านด่าน 3 (ผ่านแล้ว '+clearedN()+' ด่าน)</div>');
 const btn=document.createElement('button');btn.className='btn b-blue b-big';
 if(lv>=8){btn.textContent='MAX Lv.8 แล้ว';btn.disabled=true}
@@ -587,8 +597,8 @@ else body.innerHTML='<div class="pnl" style="text-align:center"><b>ไม่พ�
 let es=[];
 if(bookTab==='P'){C.UNITS.forEach(u=>{es.push({key:u.key,n:u.n,known:S.units[u.id].unlocked,tag:u.tier?('ระดับ'+C.TIER[u.tier]):'ร่าง 1',unit:u});
 if(u.ev)es.push({key:u.key+'_evo',n:u.ev.n,known:S.units[u.id].evolved,tag:'ร่างหมึกคลั่ง',unit:resolve(u.id,true),evoOf:u.id})})}
-else{es=Object.values(C.FOES).map(e=>({key:e.k,n:e.n,known:!!S.seen[e.k],tag:e.abyss?'ทะเลหมึกคลั่ง':'ผีทั่วไป',foe:e}));
-es=es.concat(Object.values(C.BOSSES).map(b=>({key:b.k,n:b.n,known:!!S.seen[b.k],tag:b.abyss?'ทะเลหมึกคลั่ง':'บอส',foe:b})))}
+else{es=Object.values(C.FOES).map(e=>({key:e.key,n:e.n,known:!!S.seen[e.key],tag:e.abyss?'ทะเลหมึกคลั่ง':'ผีทั่วไป',foe:e}));
+es=es.concat(Object.values(C.BOSSES).map(b=>({key:b.key,n:b.n,known:!!S.seen[b.key],tag:b.abyss?'ทะเลหมึกคลั่ง':'บอส',foe:b})))}
 $('bkCount').textContent='บันทึกแล้ว '+es.filter(e=>e.known).length+'/'+es.length;
 const g=document.createElement('div');g.className='bgrid';
 es.forEach(en=>{const c=document.createElement('div');c.className='bc'+(en.known?'':' mys');
@@ -653,14 +663,14 @@ p.querySelector('#dice').addEventListener('click',()=>{p.querySelector('#nameIn'
 p.querySelector('#saveName').addEventListener('click',()=>{const v=p.querySelector('#nameIn').value.trim().slice(0,16);
 if(!v){toast('ชื่อว่างไม่ได้','warn');return}S.name=v;save();AU.play('upgrade');toast('บันทึกชื่อแล้ว','good');rMenu()});
 p.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{S.title=b.dataset.t;save();AU.play('unlock');toast('สวมฉายา '+TTL(S.title).n,'good');close();rMenu()}))}})}
-function openPatch(){modal('<h3>อัปเดต v'+APP_VERSION+'</h3><ul class="plist"><li><b>แก้รูปไม่ขึ้นทั้งหมด:</b> ตัววาดเส้นเชื่อมชื่อคำสั่งกับ Rough.js ให้ตรงกันแล้ว ยูนิต 11 ตัว ศัตรู 11 ชนิด และบอส 28 ตัวขึ้นครบ</li><li><b>คัทซีนก่อนด่าน 21:</b> ร่วงหล่นจากความมืด กระแทกพื้นหน้าประตูยักษ์กลางทะเลหมึกคลั่ง จอสั่น ประตูแง้มเปิด พร้อมคำประกาศ 3 บรรทัด</li><li><b>หอจดหมายเหตุ:</b> แถบที่ 3 ในสมุดภาพ รับชมย้อนหลังเต็มจอได้ ฉากที่ยังไม่ถึงล็อกเป็น ???</li><li><b>ด่าน 21–30:</b> ศัตรูแกร่งกว่าบทแรก 2.5–4 เท่า ปล่อยถี่ขึ้น ปุ่มด่านธีมแดง-ดำ</li><li><b>ศัตรูใหม่:</b> อสูรคลื่นหมึกคลั่ง (จมหมึก ช้าลง 50%) และผู้คุมกฎแห่งทะเลหมึก (ยิงทะลุแนว ต้านปืนใหญ่ 50%)</li><li><b>บอสใหม่ 10 ตัว</b> รวมถึงราชันย์ผู้คุมกฎที่กางอาณาเขตดูดเลือดทั้งกองทัพ</li><li><b>ฉายาใหม่:</b> ผู้รอดชีวิตแห่งทะเลหมึก (ด่าน 25) และผู้พิชิตผู้คุมกฎ (ด่าน 30)</li></ul><p style="text-align:center;margin-top:11px;font-weight:800;font-style:italic;color:var(--red)">— VR Disconnect</p>')}
+function openPatch(){modal('<h3>อัปเดต v'+APP_VERSION+'</h3><ul class="plist"><li><b>ปรับสมดุลเศรษฐกิจ:</b> ขวด Lv.8 ผลิต <b>110 หมึก/วิ</b> เก็บได้ <b>6,700</b> — ตัวแพง 2,600 ออกทุก 24 วินาที และเหลือถังพอสำรองตัวที่สอง</li><li><b>แก้ถังเล็กซื้อตัวแพงไม่ได้:</b> ขวด Lv.3 เก็บได้ 3,200 แล้ว จากเดิม 2,050 ที่ซื้อตัว 2,600 ไม่ได้เลยทั้งที่ปลดล็อกแล้ว</li><li><b>คูลดาวน์ตัวแพงลดลง:</b> ราคาเท่าเดิมแต่ลงแล้วได้ใช้ถี่ขึ้น 20–25%</li><li><b>AUTO ปันรายได้:</b> กันส่วนหนึ่งเก็บให้ตัวเป้าหมาย ที่เหลือเลี้ยงแนวหน้า — ตัวใหญ่ในทีมได้ออกครบทุกตัว</li><li><b>เลือกกลยุทธ์ AUTO 3 แบบ:</b> เร่งขวด / สมดุล / ตัวใหญ่ — ปุ่มในฉากต่อสู้ หรือกด Z วน จำค่าลงเซฟ</li><li><b>ด่าน 21–30 ทะเลหมึกคลั่ง:</b> ศัตรูแกร่ง 2.5–4 เท่า คัทซีนอลังการก่อนด่าน 21 และหอจดหมายเหตุรับชมย้อนหลัง</li></ul><p style="text-align:center;margin-top:11px;font-weight:800;font-style:italic;color:var(--red)">— VR Disconnect</p>')}
 function openReset(){modal('<h3 style="color:var(--red)">รีเซ็ตเซฟ?</h3><p class="hint">ทุกอย่าง — ด่าน ยูนิต ฉายา แต้ม ของขวัญ และคัทซีนที่ปลดล็อก — จะหายหมด กู้ไม่ได้</p><div class="ovb"><button class="btn" data-no>ยกเลิก</button><button class="btn b-danger" data-y>ดำเนินการต่อ…</button></div>',
 {mount:(p,close)=>{p.querySelector('[data-no]').addEventListener('click',()=>{AU.play('click');close()});
 p.querySelector('[data-y]').addEventListener('click',()=>{close();AU.play('error');
 modal('<h3 style="color:var(--red)">ยืนยันครั้งที่ 2/2</h3><p class="hint">กดแล้วลบทิ้งทั้งหมดทันที แน่ใจนะ?</p><div class="ovb"><button class="btn" data-n2>ยกเลิก</button><button class="btn b-danger" data-y2>ลบทั้งหมด</button></div>',
 {mount:(p2,c2)=>{p2.querySelector('[data-n2]').addEventListener('click',()=>{AU.play('click');c2()});
 p2.querySelector('[data-y2]').addEventListener('click',()=>{try{localStorage.removeItem(C.KEY)}catch(e){}location.reload()})}})})}})}
-function duelURL(){const p={v:9,n:S.name,t:S.title,c:clearedN(),u:S.deck.map(i=>({i,l:S.units[i].lv,e:S.units[i].evolved?1:0}))};
+function duelURL(){const p={v:11,n:S.name,t:S.title,c:clearedN(),u:S.deck.map(i=>({i,l:S.units[i].lv,e:S.units[i].evolved?1:0}))};
 const b=new TextEncoder().encode(JSON.stringify(p));let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);
 return location.href.split('?')[0].split('#')[0]+'?duel='+encodeURIComponent(btoa(x))}
 function parseDuel(){try{const raw=new URLSearchParams(location.search).get('duel');if(!raw)return null;
@@ -684,7 +694,7 @@ function receiveDuel(f){const en=f.units.filter(u=>u.e).length;
 modal('<div style="text-align:center"><div style="font-weight:800;font-size:clamp(1.15rem,5vw,1.7rem);color:var(--red);line-height:1.35">คำท้าดวลจาก: '+esc(f.name)+'<br>— ฉายา “'+esc(TTL(f.title).n)+'”</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0"><span class="chip c-ink">ผ่าน '+f.cleared+'/'+C.MAXSTAGE+' ด่าน</span>'+(en?'<span class="chip c-violet">ร่างหมึกคลั่ง '+en+' ตัว</span>':'')+'</div><div style="font-size:.96rem;color:var(--violet);font-weight:700;margin:6px 0">กองทัพที่ส่งมา:</div><div class="duel" data-team></div><div class="ovb"><button class="btn b-red b-big" data-ok>'+ic('sword',22)+' รับคำท้า!</button><button class="btn b-sm" data-no>ไว้ก่อน</button></div></div>',
 {fixed:true,mount:(p,close)=>{const t=p.querySelector('[data-team]');
 f.units.forEach(x=>{const u=resolve(x.id,x.e),d=document.createElement('div');d.className='du';
-if(x.e)d.insertAdjacentHTML('beforeend','<i>ร่าง 2</i>');if(SPR[u.key])d.appendChild(port(u.key,48));
+if(x.e)d.insertAdjacentHTML('beforeend','<i>ร่าง 2</i>');ensureSprite(u,x.e);if(SPR[u.key])d.appendChild(port(u.key,48));
 d.insertAdjacentHTML('beforeend','<span>'+esc(u.n)+'</span><b>Lv.'+x.lv+'</b>');t.appendChild(d)});
 p.querySelector('[data-ok]').addEventListener('click',()=>{close();cleanURL();startBattle({duel:f})});
 p.querySelector('[data-no]').addEventListener('click',()=>{AU.play('click');close();cleanURL();toast('ปฏิเสธคำท้าแล้ว','warn')})}});AU.play('siren')}
@@ -704,20 +714,64 @@ b.disabled=!ok;b.classList.toggle('on',on);$('autoTag').textContent='AUTO'}
 function toggleAuto(){if(!B||B.ended)return;
 if(!autoOK()){toast('AUTO ใช้ได้เฉพาะด่านที่ชนะแล้ว','warn');AU.play('error');return}
 if(TUT.on){toast('เรียนวิธีเล่นให้จบก่อน','warn');return}
-B.auto=!B.auto;B.autoT=0;S.set.auto=B.auto;save();paintAuto();AU.play(B.auto?'autoOn':'autoOff');
-toast(B.auto?'AUTO เปิด — บอทจัดการให้':'ปิด AUTO แล้ว',B.auto?'good':'')}
-function autoThink(dt){B.autoT-=dt;if(B.autoT>0)return;B.autoT=.22;
+B.auto=!B.auto;B.autoT=0;B.bank=0;S.set.auto=B.auto;save();paintAuto();buildAutoStrip();AU.play(B.auto?'autoOn':'autoOff');
+toast(B.auto?'AUTO เปิด — กลยุทธ์ '+AM(B.autoMode).n:'ปิด AUTO แล้ว',B.auto?'good':'')}
+function setAutoMode(id){if(!AUTO_MODES.some(m=>m.id===id))return;
+S.set.autoMode=id;if(B){B.autoMode=id;B.bank=0}save();AU.play('upgrade');
+toast('กลยุทธ์ AUTO: '+AM(id).n,'good');paintAutoStrip();if(screen==='deck')rDeck()}
+function removeAutoStrip(){const e=$('autoStrip');if(e)e.remove()}
+function buildAutoStrip(){removeAutoStrip();
+if(screen!=='battle'||!B||!autoOK())return;
+const bar=$('bbar');if(!bar)return;
+const w=document.createElement('div');w.id='autoStrip';
+w.innerHTML='<span class="lb">กลยุทธ์ AUTO</span>'+
+AUTO_MODES.map(m=>'<button type="button" data-am="'+m.id+'" title="'+esc(m.desc)+'">'+esc(m.short)+'</button>').join('')+
+'<div id="autoInfo"><span id="autoGoal">—</span><span id="autoTrack"><i id="autoBar"></i></span></div>';
+const urow=$('urow');bar.insertBefore(w,urow||null);
+w.querySelectorAll('[data-am]').forEach(b=>b.addEventListener('click',()=>setAutoMode(b.dataset.am)));
+paintAutoStrip()}
+function paintAutoStrip(){const w=$('autoStrip');if(!w||!B)return;
+const on=!!B.auto;
+w.querySelectorAll('[data-am]').forEach(b=>{b.classList.toggle('on',b.dataset.am===B.autoMode);b.classList.toggle('off',!on)});
+const g=$('autoGoal'),bar=$('autoBar');if(!g||!bar)return;
+if(!on){g.textContent='AUTO ปิดอยู่ — กดปุ่ม AUTO มุมขวาบนเพื่อเริ่มฟาร์ม';bar.style.width='0';return}
+const t=B.autoTarget;
+if(!t){g.textContent='กำลังประเมินทีม…';bar.style.width='0';return}
+g.innerHTML='กำลังเก็บให้ <b style="color:var(--red2)">'+esc(t.u.n)+'</b> — '+fmt(Math.min(B.wallet,t.cost))+' / '+fmt(t.cost)+' หมึก';
+bar.style.width=cl(B.wallet/t.cost*100,0,100).toFixed(1)+'%'}
+function autoPlan(){const out=[];B.deck.forEach((id,i)=>{const u=aDef(id);if(u)out.push({i,id,u,cd:B.cd[i],cost:u.cost})});return out}
+function autoThink(dt){B.autoT-=dt;if(B.autoT>0)return;B.autoT=.18;
 if(B.charge>=100)fireCannon('P');
-if(B.inkLv<8&&B.wallet>=ucost(B.inkLv)+60)tryUpgrade();
-if(B.players.length>=C.CAP)return;const rd=[];
-B.deck.forEach((id,i)=>{const u=aDef(id);if(B.cd[i]<=0&&B.wallet>=u.cost)rd.push({i,cost:u.cost})});
-if(!rd.length)return;const few=B.players.length<4;rd.sort((a,b)=>few?a.cost-b.cost:b.cost-a.cost);trySpawn(rd[0].i)}
+const plan=autoPlan();if(!plan.length){B.autoTarget=null;return}
+const mode=AM(B.autoMode),cap=wcap(B.inkLv),alive=B.players.length;
+if(B.autoRot>=plan.length)B.autoRot=0;
+let target;
+if(B.autoMode==='heavy'){const s=plan.slice().sort((a,b)=>b.cost-a.cost);target=s.find(t=>t.cd<=0)||s[0]}
+else if(B.autoMode==='eco'){const s=plan.slice().sort((a,b)=>a.cost-b.cost);target=s.find(t=>t.cd<=0)||s[0]}
+else{let g=0;while(g++<plan.length&&plan[B.autoRot].cd>0)B.autoRot=(B.autoRot+1)%plan.length;target=plan[B.autoRot]}
+B.autoTarget=target;
+B.bank=cl((B.bank||0)+inc(B.inkLv)*mode.share*dt,0,target.cost);
+const spendable=B.wallet-B.bank;
+if(B.inkLv<8){const c=ucost(B.inkLv);
+if(B.autoMode==='eco'){if(B.wallet>=c+40)tryUpgrade(true)}
+else if(spendable>=c||B.wallet>=cap*.94)tryUpgrade(true)}
+if(alive>=C.CAP)return;
+if(target.cd<=0&&B.wallet>=target.cost){trySpawn(target.i);B.bank=Math.max(0,B.bank-target.cost);
+if(B.autoMode==='balanced')B.autoRot=(B.autoRot+1)%plan.length;return}
+const ready=plan.filter(t=>t.cd<=0&&B.wallet>=t.cost);
+const floor=B.autoMode==='heavy'?2:3;
+if(alive<floor&&ready.length){ready.sort((a,b)=>a.cost-b.cost);const p=ready[0];trySpawn(p.i);B.bank=Math.max(0,B.bank-p.cost);return}
+if(B.wallet>=cap*.98&&ready.length){ready.sort((a,b)=>b.cost-a.cost);const p=ready[0];trySpawn(p.i);B.bank=Math.max(0,B.bank-p.cost);
+if(B.autoMode==='balanced')B.autoRot=(B.autoRot+1)%plan.length;return}
+const ok=ready.filter(t=>t.cost<=spendable);
+if(ok.length){ok.sort((a,b)=>b.cost-a.cost);trySpawn(ok[0].i)}}
 function startBattle(opts){AU.init();const stage=opts.duel?null:C.STAGES[opts.stage-1];
 if(!stage&&!opts.duel){toast('ไม่พบด่านที่เลือก','bad');return}
 let deck=S.deck.slice(0,5);const tut=!opts.duel&&opts.stage===1&&!S.tut;
 if(tut)deck=[...new Set([1,2,3,...deck])].slice(0,5);if(!deck.length)deck=[1,2,3];
 B={opts,stage,stageN:opts.stage||0,duel:opts.duel||null,deck,time:0,speed:S.set.speed,paused:false,tutPause:false,ended:false,endT:0,shown:false,win:false,
-auto:false,autoT:0,wallet:C.ECON.start,inkLv:cl(S.bottle,1,8),charge:0,cd:[0,0,0,0,0],pHp:C.BASEHP,pMax:C.BASEHP,pFlash:0,
+auto:false,autoT:0,autoRot:0,bank:0,autoMode:S.set.autoMode||'balanced',autoTarget:null,
+wallet:C.ECON.start,inkLv:cl(S.bottle,1,8),charge:0,cd:[0,0,0,0,0],pHp:C.BASEHP,pMax:C.BASEHP,pFlash:0,
 eHp:opts.duel?4800:stage.hp,eMax:opts.duel?4800:stage.hp,eFlash:0,players:[],enemies:[],proj:[],words:[],parts:[],decals:[],floats:[],beams:[],slams:[],rains:[],fx:[],
 shakeT:0,shakeAmp:0,speedT:0,speedSeed:1,brushWave:null,flashT:0,whiteT:0,domainT:0,
 patterns:stage?stage.waves.map(w=>({...w,next:w.start})):[],surgeNext:40,bossDone:false,bonus:0,kills:0,spawns:0,
@@ -733,7 +787,7 @@ banner(opts.duel?('ศึกท้าดวล! vs '+opts.duel.name):('ด่า
 (opts.duel?'ฐานเพื่อนอยู่ฝั่งขวา ลุย!':(stage.abyss?'ทะเลหมึกคลั่ง — ศัตรูแกร่งกว่าบทแรกหลายเท่า!':(stage.rift?'ระวังมิติรอยแยก — ศัตรูวาร์ปข้ามแนวหน้าได้':'บุกจากฐานซ้าย ยึดฐานผีฝั่งขวา!')))+' • ขวด Lv.'+B.inkLv,2400,
 stage&&stage.abyss?'abyss':(stage&&stage.rift?'rift':''));
 addWord(640,240,'เริ่ม!!','special');AU.play('siren');if(tut)tutStart()}
-function exitBattle(){if(B&&B.bTimer)clearTimeout(B.bTimer);B=null;TUT.on=false;$('tut').classList.add('hide');$('banner').classList.remove('on');nav('menu')}
+function exitBattle(){if(B&&B.bTimer)clearTimeout(B.bTimer);B=null;TUT.on=false;removeAutoStrip();$('tut').classList.add('hide');$('banner').classList.remove('on');nav('menu')}
 function buildBar(){const r=$('urow');r.innerHTML='';
 B.deck.forEach((id,i)=>{const u=aDef(id),b=document.createElement('button');b.className='ub';b.id='ub'+i;
 ensureSprite(u,u.isEvo);if(SPR[u.key])b.appendChild(port(u.key,50));
@@ -746,12 +800,15 @@ const fail=m=>{if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.cl
 if(B.cd[i]>0){fail();return}if(B.wallet<u.cost){fail('หมึกไม่พอ!');return}
 if(B.players.length>=C.CAP){fail('กองทัพเต็ม '+C.CAP+' ตัว!');return}
 B.wallet-=u.cost;B.cd[i]=u.cd;B.players.push(mkUnit('P',u,S.units[id].lv,C.W.pS+rnd(-8,8)));B.spawns++;
-puff(C.W.pS,'ink',5);AU.play('spawn');qAdd('spawns',1);S.stats.spawns++;tutNotify(u.proj||u.beam||u.rain?'ranged':'spawn:'+id)}
-function tryUpgrade(){if(!B||B.ended||B.paused)return;
-if(B.inkLv>=8){if(!B.auto){toast('ขวดหมึก MAX แล้ว','warn');AU.play('error')}return}
-const c=ucost(B.inkLv);if(B.wallet<c){if(!B.auto){toast('หมึกไม่พออัปขวด (ต้องการ '+c+')','warn');AU.play('error')}return}
+puff(C.W.pS,'ink',5);AU.play('spawn');qAdd('spawns',1);S.stats.spawns++;
+if(btn){btn.classList.remove('flash');void btn.offsetWidth;btn.classList.add('flash')}
+tutNotify(u.proj||u.beam||u.rain?'ranged':'spawn:'+id)}
+function tryUpgrade(quiet){if(!B||B.ended||B.paused)return;
+if(B.inkLv>=8){if(!quiet&&!B.auto){toast('ขวดหมึก MAX แล้ว','warn');AU.play('error')}return}
+const c=ucost(B.inkLv);if(B.wallet<c){if(!quiet&&!B.auto){toast('หมึกไม่พออัปขวด (ต้องการ '+c+')','warn');AU.play('error')}return}
 B.wallet-=c;B.inkLv++;addFloat(200,120,'ขวด Lv.'+B.inkLv);
-if(B.inkLv>=4){AU.play('boost');toast('ขวด Lv.'+B.inkLv+' ผลิต '+inc(B.inkLv).toFixed(1)+' หมึก/วิ','good')}else AU.play('upgrade');tutNotify('upgrade')}
+if(B.inkLv>=4){AU.play('boost');if(!quiet)toast('ขวด Lv.'+B.inkLv+' ผลิต '+inc(B.inkLv).toFixed(1)+' หมึก/วิ','good')}else AU.play('upgrade');
+tutNotify('upgrade')}
 function fireCannon(side){if(!B||B.ended)return;
 if(side==='P'){if(B.charge<100){AU.play('error');return}B.charge=0;
 B.enemies.forEach(e=>{if(e.dead)return;const d=C.CAN.dmg*(e.def.cannonRes?1-e.def.cannonRes:1);e.hp-=d;e.flashT=.15;e.hpBarT=2;
@@ -777,7 +834,7 @@ B.enemies.push(u);puff(u.x,'red',5);AU.play('spawn')}
 function spawnAlly(owner){if(!B||B.players.length>=C.CAP)return;
 const d=Object.assign({},U(1),{__free:true}),u=mkUnit('P',d,Math.max(1,Math.min(C.MAXLV,owner.lv)),cl(owner.x+rnd(-30,30),150,1130));
 B.players.push(u);B.fx.push({type:'circle',x:u.x,t:0,dur:.7});puff(u.x,'gold',10);addFloat(u.x,180,'เสกโล่ฟรี!');AU.play('summon')}
-function aiThink(dt){B.aiWallet=Math.min(4300,B.aiWallet+(inc(B.aiLv)*.9+Math.min(10,B.time*.04))*dt);
+function aiThink(dt){B.aiWallet=Math.min(6700,B.aiWallet+(inc(B.aiLv)*.9+Math.min(10,B.time*.04))*dt);
 Object.keys(B.aiCd).forEach(k=>B.aiCd[k]=Math.max(0,B.aiCd[k]-dt));B.aiCharge=Math.min(100,B.aiCharge+C.CAN.rate*.8*dt);
 B.aiT-=dt;if(B.aiT<=0){B.aiT=.6;if(B.aiLv<8&&B.aiWallet>ucost(B.aiLv)*2.3){B.aiWallet-=ucost(B.aiLv);B.aiLv++}
 spawnFriend();if(B.aiCharge>=100&&B.players.length>=3)fireCannon('E')}}
@@ -856,12 +913,12 @@ B.wallet=Math.min(wcap(B.inkLv),B.wallet+b);B.charge=Math.min(100,B.charge+C.CAN
 B.kills++;S.stats.kills++;qAdd('kills',1);addFloat(t.x,uTop(t)*.7,'+'+b);
 if(t.def.boss){B.bonus+=C.SOUL.boss;B.shakeT=Math.max(B.shakeT,.35);B.shakeAmp=Math.max(B.shakeAmp,8)}}
 addWord(t.x,uTop(t),pick(C.FXW.d),'death')}
-else{if(B.duel&&!t.free)B.aiWallet=Math.min(4300,B.aiWallet+(t.def.cost||100)*.06);addWord(t.x,uTop(t),'สลาย!','minor')}
+else{if(B.duel&&!t.free)B.aiWallet=Math.min(6700,B.aiWallet+(t.def.cost||100)*.06);addWord(t.x,uTop(t),'สลาย!','minor')}
 AU.play('death')}
 function damageBase(side,d){if(!B||B.ended)return;
 if(side==='E'){B.eHp-=d;B.eFlash=.12;if(B.eHp<=0){B.eHp=0;endBattle(true)}}
 else{B.pHp-=d;B.pFlash=.12;if(B.pHp<=0){B.pHp=0;endBattle(false)}}}
-function endBattle(win){if(B.ended)return;B.ended=true;B.win=win;B.endT=0;B.auto=false;paintAuto();
+function endBattle(win){if(B.ended)return;B.ended=true;B.win=win;B.endT=0;B.auto=false;paintAuto();paintAutoStrip();
 TUT.on=false;$('tut').classList.add('hide');document.querySelectorAll('.block').forEach(b=>b.classList.remove('block'));
 puff(win?C.W.eB:C.W.pB,win?'red':'ink',26);B.shakeT=1;B.shakeAmp=18;B.flashT=.18;
 addWord(win?C.W.eB:C.W.pB,300,win?'ตู้ม!!':'เปรี้ยง!!','special');AU.play('cannon');AU.stopMusic();setTimeout(()=>AU.play(win?'win':'lose'),500)}
@@ -919,7 +976,7 @@ if(u.def.purge){u.purgeT-=dt;if(u.purgeT<=0){u.purgeT=u.def.purge.every;let n=0;
 B.players.forEach(p=>{if(!p.dead&&(p.sc||1)<=u.def.purge.maxSc){n++;killUnit(p,true);puff(p.x,'abyss',12)}});
 B.brushWave={t:0,dir:'E'};addWord(640,240,'คลื่นกวาดล้าง!!','special');
 banner('จอมพลปล่อยคลื่นหมึก!','ยูนิตตัวเล็ก '+n+' ตัวถูกกวาดทิ้ง — ใช้ตัวใหญ่ยืนแนว!',2600,'abyss');AU.play('purge');B.shakeT=Math.max(B.shakeT,.9);B.shakeAmp=18}}
-if(u.def.inkDrain){u.drainT-=dt;if(u.drainT<=0){u.drainT=u.def.inkDrain;const lost=Math.floor(B.wallet);B.wallet=0;
+if(u.def.inkDrain){u.drainT-=dt;if(u.drainT<=0){u.drainT=u.def.inkDrain;const lost=Math.floor(B.wallet);B.wallet=0;B.bank=0;
 addWord(640,210,'หมึกถูกลบ!!','special');banner('มหาเทพลบหมึก!','หยดหมึก '+fmt(lost)+' หายไปเกลี้ยงกระเป๋า!',2200,'');AU.play('drain');
 const w=$('wallet');if(w){w.classList.remove('zap');void w.offsetWidth;w.classList.add('zap')}}}
 if(u.def.laneWave){u.waveT-=dt;if(u.waveT<=0){u.waveT=u.def.laneWave.every;B.brushWave={t:0,dir:'E'};
@@ -1077,8 +1134,9 @@ if(B.flashT>0){cx.fillStyle='rgba(255,253,246,'+(B.flashT/.18*.8)+')';cx.fillRec
 if(B.whiteT>0){cx.fillStyle='rgba(253,250,242,'+(B.whiteT/.5*.75)+')';cx.fillRect(0,0,VW,VH)}
 cx.strokeStyle=ab?'#8d1a10':'#16130f';cx.lineWidth=4;const m=6,L=26;
 [[m,m,1,1],[VW-m,m,-1,1],[m,VH-m,1,-1],[VW-m,VH-m,-1,-1]].forEach(c=>{cx.beginPath();cx.moveTo(c[0]+c[2]*L,c[1]);cx.lineTo(c[0],c[1]);cx.lineTo(c[0],c[1]+c[3]*L);cx.stroke()});
-if(B.auto&&!B.ended){cx.save();cx.fillStyle='rgba(22,19,15,.86)';cx.fillRect(12,12,132,25);cx.strokeStyle='#8fdc9f';cx.lineWidth=2.4;cx.strokeRect(12,12,132,25);
-cx.font='800 13px '+F;cx.fillStyle='#8fdc9f';cx.textAlign='left';cx.textBaseline='middle';cx.fillText('AUTO กำลังฟาร์ม',24,25);cx.restore()}}
+if(B.auto&&!B.ended){cx.save();cx.fillStyle='rgba(22,19,15,.86)';cx.fillRect(12,12,168,25);cx.strokeStyle='#8fdc9f';cx.lineWidth=2.4;cx.strokeRect(12,12,168,25);
+cx.font='800 13px '+F;cx.fillStyle='#8fdc9f';cx.textAlign='left';cx.textBaseline='middle';
+cx.fillText('AUTO • '+AM(B.autoMode).short,24,25);cx.restore()}}
 function drawUnit(u){const s=SPR[u.key];if(!s)return;let k=u.sc*C.W.k*Math.max(SC,.34);
 const mh=VH*.8;if(s.lh*k>mh)k=mh/s.lh;const x=u.x*SC;let y=GY+u.y*SC;
 if(u.def.float||(u.side==='E'&&!u.friend))y+=Math.sin(B.time*(u.def.float?2.6:3)+u.seed)*4*Math.max(SC,.5);
@@ -1127,11 +1185,14 @@ B.deck.forEach((id,i)=>{const b=$('ub'+i);if(!b)return;const u=U(id),cd=B.cd[i],
 if(H['c'+i]!==pct){H['c'+i]=pct;b.querySelector('.cd').style.height=pct+'%'}
 const t=cd>0?cd.toFixed(1):'';if(H['t'+i]!==t){H['t'+i]=t;b.querySelector('.ct').textContent=t}
 const cant=B.wallet<u.cost;if(H['a'+i]!==cant){H['a'+i]=cant;b.classList.toggle('no',cant)}
-const rd=cd<=0&&!cant;if(H['r'+i]!==rd){H['r'+i]=rd;b.classList.toggle('rdy',rd)}});
+const rd=cd<=0&&!cant;if(H['r'+i]!==rd){H['r'+i]=rd;b.classList.toggle('rdy',rd)}
+const want=!!(B.auto&&B.autoTarget&&B.autoTarget.i===i);
+if(H['w'+i]!==want){H['w'+i]=want;b.style.outline=want?'3px solid var(--gold)':'';b.style.outlineOffset=want?'2px':''}});
 const tm=Math.floor(B.time);if(H.tm!==tm){H.tm=tm;$('btime').textContent=String(Math.floor(tm/60)).padStart(2,'0')+':'+String(tm%60).padStart(2,'0')}
 if(H.k!==B.kills){H.k=B.kills;$('bkill').querySelector('b').textContent=B.kills}
 const tag=(B.auto?'AUTO • ':'')+(B.duel?('ท้าดวล! vs '+B.duel.name):('ด่าน '+B.stageN+' • '+(B.stage?B.stage.name:'')));
-if(H.tag!==tag){H.tag=tag;$('bname').textContent=tag}}
+if(H.tag!==tag){H.tag=tag;$('bname').textContent=tag}
+paintAutoStrip()}
 const TUT={on:false,step:0,steps:[
 {tg:()=>$('ub0'),ev:'spawn:1',html:'<b>[สำคัญ!]</b> กดปุ่มปล่อย <b>ขี้ก้างโล่กระดาษ</b> เพื่อยันแนวหน้าไว้'},
 {tg:()=>$('upBtn'),ev:'upgrade',html:'<b>[สำคัญ!]</b> กด <b>อัปเกรดขวดหมึก</b> มุมซ้ายล่าง เพื่อผลิตหมึกเร็วขึ้น',grant:()=>{B.wallet=Math.max(B.wallet,ucost(B.inkLv)+30)}},
@@ -1205,7 +1266,8 @@ document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',(
 $('tabUp').addEventListener('click',()=>setCampTab('up'));$('tabEvo').addEventListener('click',()=>setCampTab('evo'));
 $('tabGa').addEventListener('click',()=>setCampTab('ga'));$('tabBot').addEventListener('click',()=>setCampTab('bot'));
 $('tabP').addEventListener('click',()=>setBookTab('P'));$('tabE').addEventListener('click',()=>setBookTab('E'));$('tabCut').addEventListener('click',()=>setBookTab('C'));
-$('upBtn').addEventListener('click',tryUpgrade);$('canBtn').addEventListener('click',()=>{if(B&&!B.paused)fireCannon('P')});
+$('upBtn').addEventListener('click',()=>tryUpgrade());
+$('canBtn').addEventListener('click',()=>{if(B&&!B.paused)fireCannon('P')});
 $('bResume').addEventListener('click',()=>pause(false));$('bRestart').addEventListener('click',()=>{const o=B.opts;pause(false);startBattle(o)});
 $('bQuit').addEventListener('click',()=>{pause(false);exitBattle()});$('tSkip').addEventListener('click',()=>{AU.play('click');tutEnd(false)});
 ['cred1','cred2','ver'].forEach(id=>{const e=$(id);if(e)e.addEventListener('click',secretTap)});devDrag();
@@ -1218,9 +1280,14 @@ if(!$('cut').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.prev
 if(e.key==='m'||e.key==='M'){AU.init();AU.setMute(!S.set.mute);return}
 if(e.key==='t'||e.key==='T'){const i=C.ARTS.findIndex(a=>a.id===S.set.art);applyArt(C.ARTS[(i+1)%C.ARTS.length].id,true);return}
 if((e.key==='`'||e.key==='~')&&DEV.open){openDev();return}
-if(screen!=='battle'||!B)return;if(e.key==='a'||e.key==='A'){toggleAuto();return}if(e.key==='p'||e.key==='P'){pause();return}
-if(B.paused||B.ended)return;if(e.key>='1'&&e.key<='5')trySpawn(+e.key-1);
-else if(e.key==='u'||e.key==='U')tryUpgrade();else if(e.key===' '){e.preventDefault();fireCannon('P')}});
+if(screen!=='battle'||!B)return;
+if(e.key==='a'||e.key==='A'){toggleAuto();return}
+if(e.key==='p'||e.key==='P'){pause();return}
+if(e.key==='z'||e.key==='Z'){const i=AUTO_MODES.findIndex(m=>m.id===(B.autoMode||'balanced'));setAutoMode(AUTO_MODES[(i+1)%AUTO_MODES.length].id);return}
+if(B.paused||B.ended)return;
+if(e.key>='1'&&e.key<='5')trySpawn(+e.key-1);
+else if(e.key==='u'||e.key==='U')tryUpgrade();
+else if(e.key===' '){e.preventDefault();fireCannon('P')}});
 window.addEventListener('resize',()=>{resize();tutPos()});
 if(window.ResizeObserver)new ResizeObserver(()=>{resize();tutPos()}).observe($('cwrap'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(B&&!B.ended&&!B.paused&&!TUT.on)pause(true);save()}
@@ -1264,6 +1331,6 @@ const f=parseDuel();
 if(f)setTimeout(()=>receiveDuel(f),500);
 else{if(new URLSearchParams(location.search).get('duel')){toast('ลิงก์ท้าดวลไม่ถูกต้อง','bad');cleanURL()}
 if(!S.letterSeen){S.letterSeen=true;save();setTimeout(openLetter,700)}
-else if(verBump)setTimeout(()=>toast('อัปเดต v'+APP_VERSION+' • ทะเลหมึกคลั่ง ด่าน 21–30 เปิดแล้ว','good'),700)}}
+else if(verBump)setTimeout(()=>toast('อัปเดต v'+APP_VERSION+' • ขวด Lv.8 = 110 หมึก/วิ เก็บได้ 6,700','good'),700)}}
 boot().catch(e=>{errBar('boot → '+(e&&e.message||e));endBoot();try{show('menu')}catch(_){}});
 })();
